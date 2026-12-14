@@ -15,13 +15,13 @@ export const featureTabs: FeatureTab[] = [
   {
     id: 'ports-worktrees',
     title: 'Ports & worktrees',
-    subtitle: 'Active TCP ports grouped by Git repo and branch.',
+    subtitle: 'See every Mac port, resolve collisions, and spot forgotten processes.',
     badge: 'MENU BAR POPOVER',
     description:
-      'See every listening port across Dev, Databases, Docker, and Other tabs without running lsof. Porthole resolves the parent runner, repository, and Git worktree automatically—so you can open the folder in your editor, Terminal, or Finder, or stop and restart a server in one click.',
+      'Started a dev server or database in another terminal—or had an AI agent spin one up in the background—and hit “port already in use”? See every listening port on your Mac across Dev, Databases, Docker, and Other tabs, resolved to its runner, repo, and Git worktree so you can jump to it or stop it in one click.',
     highlights: [
-      'Groups parallel Git worktrees (main, feat/*, agent branches)',
-      'Instant Dev, Databases, Docker, and Other category tabs',
+      'Instantly see what owns a blocked port across terminals, worktrees, and AI agent sessions',
+      'Spot every open port on your Mac so forgotten processes never linger in the background',
       'Open in Editor, Terminal, or Finder; stop or restart from the menu bar',
     ],
     guideHref: '/guides/find-process-on-port-mac/',
@@ -47,29 +47,29 @@ export const featureTabs: FeatureTab[] = [
   {
     id: 'live-console',
     title: 'Live process console',
-    subtitle: 'Real-time logs from apps, Docker, files, and Unified Logging.',
+    subtitle: 'All service logs in one place, sorted by live RAM and CPU.',
     badge: 'PORTHOLE CONSOLE',
     description:
-      'Search running macOS processes by port, PID, command, or working directory and sort by CPU or memory. Stream live output from Porthole-supervised apps, Docker containers, readable log files, and macOS Unified Logging—with instant text and severity filters and pauseable auto-scroll.',
+      'Stop switching between ten terminal tabs when an error happens. Search every running macOS process by port, PID, command, or path, sort by live RAM or CPU to catch forgotten resource hogs, and stream logs from supervised apps, Docker containers, log files, and Unified Logging in one window.',
     highlights: [
-      'Filter by port, PID, process name, command, or path',
-      'Retains up to 5,000 entries per target (10,000 across multi-target)',
-      'Relaunch Supervised captures output from servers started in another terminal',
+      'Sort all Mac processes by RAM or CPU to catch forgotten servers draining your battery',
+      'Watch multiple services in one searchable console instead of hunting terminal tabs',
+      'Relaunch Supervised captures live output from servers started in another terminal',
     ],
     image: '/images/shot-console-live-logs.png',
     imageAlt: 'Porthole Console streaming live logs with process sidebar and severity filters',
   },
   {
     id: 'notes-ai',
-    title: 'Notes & AI export',
-    subtitle: 'Inspect JSON/SQL, fold blocks, and hand context to coding agents.',
+    title: 'JSON/SQL formatting & AI',
+    subtitle: 'Format JSON & SQL inline to find root causes—no external tools.',
     badge: 'DEBUGGING & AI',
     description:
-      'Expand JSON and SQL directly inside log entries, then press Cmd+Shift+N to append selected lines to the autosaved Notes editor with local syntax highlighting and code folding. Click Copy for AI to format clean log context or open it straight into Claude Code, Codex, Gemini CLI, or OpenCode.',
+      'No more copying raw terminal logs into web JSON or SQL formatters to debug an error. Expand and syntax-highlight JSON, SQL, and ORM queries right inside the log stream, append clues to the autosaved Notes editor with Cmd+Shift+N, or click Copy for AI to hand clean context straight to Claude Code, Codex, Gemini CLI, or OpenCode.',
     highlights: [
-      'Local syntax recognition for JSON, SQL, Prisma, Mongoose, Sequelize, TypeORM, and stack traces',
-      'One-click Copy for AI or direct launch into Claude Code, Codex, Gemini CLI, and OpenCode',
-      'Autosaved Notes editor survives process switches and log clears',
+      'Built-in inline JSON, SQL, Prisma, Mongoose, Sequelize, TypeORM, and stack trace formatting',
+      'Autosaved Notes editor with code folding survives process switches and log clears',
+      'One-click Copy for AI or direct handoff to Claude Code, Codex, Gemini CLI, and OpenCode',
     ],
     guideHref: '/guides/ai-agent-log-context/',
     guideLabel: 'Guide: Hand local server logs to AI coding agents',
@@ -79,10 +79,10 @@ export const featureTabs: FeatureTab[] = [
   {
     id: 'projects-docker',
     title: 'Saved projects & Start All',
-    subtitle: 'Turn running ports into a stack and launch everything in one click.',
+    subtitle: 'Start multi-service projects in one click instead of manual tabs.',
     badge: 'ONE-CLICK STACKS',
     description:
-      'Select one or multiple live processes in the console sidebar and choose Create Project from Selection to prefill launch commands, working directories, and ports automatically. Start or stop the entire project together from the menu bar Dev tab, import or export mprocs.yaml, and control Docker Compose stacks side by side.',
+      'Working on a project with multiple services shouldn’t mean opening five terminal tabs and starting each one by hand every morning. Select your running processes in Porthole Console, save them as a project with commands, folders, and ports prefilled, and launch or stop the entire stack together in one click.',
     highlights: [
       'Save running processes into a reusable project with prefilled commands, folders, and ports',
       'Start All or Stop All from the menu bar Dev tab, or restart individual services',

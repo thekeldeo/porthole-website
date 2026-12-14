@@ -1,39 +1,39 @@
 ---
 const workflows = [
   {
-    eyebrow: 'NO MORE LSOF',
-    title: 'Free blocked ports in one click',
-    body: 'Hit EADDRINUSE on :3000 or :5173? Stop or restart the owning server directly from your menu bar without typing lsof or hunting PIDs.',
-    badge: ':3000 · :5173',
+    eyebrow: 'PORT ALREADY IN USE',
+    title: 'Kill stray terminal & AI agent ports',
+    body: 'Hit EADDRINUSE because another terminal tab or AI coding agent left a server or database running? See what owns the port and stop or restart it in one click.',
+    badge: ':3000 · :5432',
   },
   {
-    eyebrow: 'PARENT RUNNER + WORKTREE',
-    title: 'See what actually owns the port',
-    body: 'Instead of a generic node PID, Porthole resolves the runner (Vite, Next.js, Bun, Python, Go, Rust, Docker, NGINX, Caddy) and Git branch or worktree.',
-    badge: '30+ icons',
+    eyebrow: 'MAC-WIDE RAM & CPU',
+    title: 'Catch forgotten ports draining your Mac',
+    body: 'View every listening port across your Mac and sort live by RAM or CPU usage so forgotten servers and containers never quietly slow down your machine.',
+    badge: 'RAM & CPU',
   },
   {
-    eyebrow: 'INSTANT JUMPS',
-    title: 'Open in Editor, Terminal, or Finder',
-    body: 'Jump straight from any active port to its working directory in your preferred code editor, Terminal, or Finder—configured once in Settings.',
-    badge: '1-click jump',
+    eyebrow: 'MULTI-SERVICE START ALL',
+    title: 'No more starting 5 services by hand',
+    body: 'Save your frontend, API, workers, and Compose stack into a reusable project once, then launch or stop everything together right from your menu bar.',
+    badge: 'Start All ▶',
   },
   {
-    eyebrow: 'CPU & MEMORY SORTING',
-    title: 'Spot runaway local servers fast',
-    body: 'Search all running macOS processes by port, PID, command, or path in Porthole Console and sort live by CPU or memory usage.',
-    badge: 'Live metrics',
+    eyebrow: 'ONE LOG CONSOLE',
+    title: 'Stop switching between terminal tabs',
+    body: 'Stream live output from supervised apps, Docker containers, log files, and Unified Logging in one searchable console—even for servers started elsewhere.',
+    badge: '4 log sources',
   },
   {
-    eyebrow: '4 LOG SOURCES',
-    title: 'Stream logs even from other terminals',
-    body: 'Use Relaunch Supervised on any already-running server to capture its live output alongside Docker containers, log files, and Unified Logging.',
-    badge: '60fps stream',
+    eyebrow: 'BUILT-IN FORMATTER',
+    title: 'Format JSON & SQL right inside logs',
+    body: 'Skip pasting raw terminal output into external JSON or SQL formatters. Expand structured payloads inline, fold blocks in Notes, and spot root causes faster.',
+    badge: 'JSON · SQL',
   },
   {
     eyebrow: 'AI AGENT HANDOFF',
-    title: 'Hand clean context to coding agents',
-    body: 'Expand JSON & SQL inline, send clues to Notes with Cmd+Shift+N, and click Copy for AI or launch straight into Claude Code, Codex, Gemini CLI, or OpenCode.',
+    title: 'Copy clean root-cause context for AI',
+    body: 'Press Cmd+Shift+N to collect error clues in Notes, then click Copy for AI or launch straight into Claude Code, Codex, Gemini CLI, or OpenCode.',
     badge: '4 AI CLIs',
   },
 ];
@@ -56,10 +56,10 @@ const comparisons = [
         Built for daily flow
       </p>
       <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-white">
-        More than a port killer. Your entire local runtime.
+        From port collisions to root cause, without leaving one window.
       </h2>
       <p class="mt-3 text-[15px] text-muted">
-        Every shortcut developers reach for when juggling multiple repos, worktrees, containers, and AI coding agents.
+        Everything you need when juggling stray terminals, forgotten background processes, multi-service projects, and messy logs.
       </p>
     </div>
 
