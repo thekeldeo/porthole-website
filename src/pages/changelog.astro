@@ -2,11 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/site';
 
 const releases = [
   {
-    version: 'v0.1.0',
-    date: 'December 2026',
+    version: siteConfig.version,
+    date: siteConfig.releaseDate,
     tag: 'Initial Release',
     highlights: [
       'Rebranded to Porthole with custom macOS squircle icon and monochrome menu bar template glyph.',
@@ -27,30 +28,30 @@ const releases = [
   <Navbar />
   <main class="pt-32 pb-24 px-4">
     <div class="mx-auto max-w-[740px]">
-      <a href="/" class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-white transition-colors">
+      <a href="/" class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
         ← Back to Porthole
       </a>
-      <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-white">
+      <h1 class="mt-4 text-3xl sm:text-5xl font-extrabold tracking-[-0.03em] text-ink">
         Changelog
       </h1>
       <p class="mt-3 text-base text-muted">
-        Release notes by version for Porthole on macOS 14+.
+        Release notes by version for Porthole on {siteConfig.macosRequirement}.
       </p>
 
       <div class="mt-12 space-y-10">
         {releases.map((rel) => (
-          <article class="rounded-2xl border border-white/10 bg-surface/80 p-6 sm:p-8">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+          <article class="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8 shadow-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
               <div class="flex items-center gap-3">
-                <span class="font-mono text-lg font-bold text-white">{rel.version}</span>
-                <span class="rounded-full bg-live/15 border border-live/25 px-2.5 py-0.5 font-mono text-[11px] text-live">
+                <span class="font-mono text-lg font-bold text-ink">{rel.version}</span>
+                <span class="rounded-full bg-live/10 border border-live/25 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-live">
                   {rel.tag}
                 </span>
               </div>
               <span class="font-mono text-xs text-muted">{rel.date}</span>
             </div>
 
-            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-muted">
+            <ul class="mt-5 space-y-3 text-sm leading-relaxed text-ink-secondary">
               {rel.highlights.map((item) => (
                 <li class="flex items-start gap-2.5">
                   <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-live"></span>

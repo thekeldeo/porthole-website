@@ -9,7 +9,7 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
 ---
 
 {mp4Exists ? (
-  <div class="overflow-hidden rounded-[22px] border border-white/12 bg-surface shadow-[0_32px_80px_rgba(0,0,0,0.6)]">
+  <div class="overflow-hidden rounded-[22px] border border-slate-200 bg-surface shadow-[0_24px_64px_rgba(15,23,42,0.12)]">
     <video
       autoplay
       muted
@@ -25,19 +25,22 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
   </div>
 ) : (
   <!-- Interactive Ambient Product Demo (auto-replaced when public/media/demo-v0.1.0.mp4 is added) -->
-  <div class="wallpaper-frame relative overflow-hidden rounded-[22px] border border-white/12 p-3 sm:p-6 shadow-[0_32px_80px_rgba(0,0,0,0.65)]">
+  <div
+    id="hero-demo-container"
+    class="wallpaper-frame relative overflow-hidden rounded-[22px] border border-slate-200/90 p-3 sm:p-6 shadow-[0_24px_64px_rgba(15,23,42,0.1)]"
+  >
     <!-- Simulated macOS Menu Bar -->
-    <div class="mb-3 sm:mb-4 flex items-center justify-between rounded-xl border border-white/10 bg-[#0B1017]/80 px-3.5 py-1.5 text-[11px] text-white/80 backdrop-blur-md">
+    <div class="mb-3 sm:mb-4 flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-1.5 text-[11px] text-ink backdrop-blur-md shadow-2xs">
       <div class="flex items-center gap-4">
-        <span class="font-semibold text-white"></span>
-        <span class="font-semibold text-white">Porthole</span>
-        <span class="hidden sm:inline text-white/55">File</span>
-        <span class="hidden sm:inline text-white/55">View</span>
-        <span class="hidden sm:inline text-white/55">Console</span>
+        <span class="font-semibold text-ink"></span>
+        <span class="font-semibold text-ink">Porthole</span>
+        <span class="hidden sm:inline text-muted">File</span>
+        <span class="hidden sm:inline text-muted">View</span>
+        <span class="hidden sm:inline text-muted">Console</span>
       </div>
       <div class="flex items-center gap-3 font-mono tabular">
-        <span class="inline-flex items-center gap-1.5 rounded-md bg-white/10 px-2 py-0.5 text-white">
-          <span class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border-[1.5px] border-white/90">
+        <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/[0.06] px-2 py-0.5 text-ink">
+          <span class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border-[1.5px] border-ink/80">
             <span class="flex flex-col gap-[1.5px]">
               <span class="h-[2.5px] w-[2.5px] rounded-full bg-live"></span>
               <span class="h-[2.5px] w-[2.5px] rounded-full bg-live"></span>
@@ -45,24 +48,24 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
           </span>
           <span class="text-[11px] font-semibold">4</span>
         </span>
-        <span class="hidden sm:inline text-white/55">Mon 09:41</span>
+        <span class="hidden sm:inline text-muted">Mon 09:41</span>
       </div>
     </div>
 
     <!-- Main macOS Porthole Console Window -->
-    <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] overflow-hidden rounded-2xl border border-white/12 bg-[#121821]/95 shadow-[0_24px_64px_rgba(0,0,0,0.7)]">
+    <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
       <!-- Sidebar -->
-      <aside class="border-b lg:border-b-0 lg:border-r border-white/10 bg-[#151D28]/95 p-3.5 text-left">
+      <aside class="border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/90 p-3.5 text-left">
         <div class="mb-3 flex items-center justify-between">
           <div class="flex items-center gap-1.5">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#FF5F57]"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-[#28C840]"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#FF5F57] ring-1 ring-black/10"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#FEBC2E] ring-1 ring-black/10"></span>
+            <span class="h-2.5 w-2.5 rounded-full bg-[#28C840] ring-1 ring-black/10"></span>
           </div>
           <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">Porthole Console</span>
         </div>
 
-        <div class="mb-3 rounded-lg border border-white/10 bg-[#0E141C] px-2.5 py-1.5 font-mono text-[11px] text-muted/80">
+        <div class="mb-3 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] text-slate-400">
           Filter port, worktree, PID…
         </div>
 
@@ -70,32 +73,42 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
           <div>
             <div class="mb-1.5 flex items-center justify-between px-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
               <span>acme-web · main</span>
-              <span class="text-live">2 live</span>
+              <span class="text-live font-semibold">2 live</span>
             </div>
             <button
               type="button"
               data-demo-scene="console"
-              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg bg-focus/15 border border-focus/30 px-2.5 py-2 text-left transition-colors cursor-pointer"
+              data-sidebar-id="api"
+              data-process-name="acme-api"
+              data-process-port=":8080"
+              data-process-badge="Supervised"
+              aria-pressed="true"
+              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg bg-focus/10 border border-focus/30 px-2.5 py-2 text-left transition-colors cursor-pointer"
             >
               <div class="flex items-center gap-2 min-w-0">
                 <span class="h-2 w-2 shrink-0 rounded-full bg-live"></span>
                 <div class="truncate">
-                  <div class="font-semibold text-white truncate">acme-api</div>
+                  <div class="font-semibold text-ink truncate">acme-api</div>
                   <div class="font-mono text-[10px] text-muted">node · 1.4% CPU</div>
                 </div>
               </div>
-              <span class="font-mono text-[11px] font-medium text-live tabular">:8080</span>
+              <span class="font-mono text-[11px] font-semibold text-live tabular">:8080</span>
             </button>
 
             <button
               type="button"
-              data-demo-scene="worktrees"
-              class="demo-sidebar-item mt-1 flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-2 text-left hover:bg-white/[0.04] transition-colors cursor-pointer"
+              data-demo-scene="notes"
+              data-sidebar-id="vite-main"
+              data-process-name="vite dev (main)"
+              data-process-port=":5173"
+              data-process-badge="Notes"
+              aria-pressed="false"
+              class="demo-sidebar-item mt-1 flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-2 text-left hover:bg-slate-200/60 transition-colors cursor-pointer"
             >
               <div class="flex items-center gap-2 min-w-0">
                 <span class="h-2 w-2 shrink-0 rounded-full bg-live"></span>
                 <div class="truncate">
-                  <div class="font-medium text-white/90 truncate">vite dev</div>
+                  <div class="font-medium text-ink-secondary truncate">vite dev</div>
                   <div class="font-mono text-[10px] text-muted">main · 64 MB</div>
                 </div>
               </div>
@@ -106,17 +119,22 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
           <div>
             <div class="mb-1.5 flex items-center justify-between px-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
               <span>acme-web · feat/billing</span>
-              <span class="text-focus">worktree</span>
+              <span class="text-focus font-semibold">worktree</span>
             </div>
             <button
               type="button"
-              data-demo-scene="worktrees"
-              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-2 text-left hover:bg-white/[0.04] transition-colors cursor-pointer"
+              data-demo-scene="notes"
+              data-sidebar-id="vite-billing"
+              data-process-name="vite dev (feat/billing)"
+              data-process-port=":5174"
+              data-process-badge="Worktree"
+              aria-pressed="false"
+              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-2 text-left hover:bg-slate-200/60 transition-colors cursor-pointer"
             >
               <div class="flex items-center gap-2 min-w-0">
                 <span class="h-2 w-2 shrink-0 rounded-full bg-live"></span>
                 <div class="truncate">
-                  <div class="font-medium text-white/90 truncate">vite dev</div>
+                  <div class="font-medium text-ink-secondary truncate">vite dev</div>
                   <div class="font-mono text-[10px] text-muted">feat/billing · 58 MB</div>
                 </div>
               </div>
@@ -132,11 +150,16 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
             <button
               type="button"
               data-demo-scene="saved"
-              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-left hover:bg-white/[0.04] transition-colors cursor-pointer"
+              data-sidebar-id="postgres"
+              data-process-name="postgres-16"
+              data-process-port=":5432"
+              data-process-badge="Docker"
+              aria-pressed="false"
+              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-left hover:bg-slate-200/60 transition-colors cursor-pointer"
             >
               <div class="flex items-center gap-2">
                 <span class="h-2 w-2 rounded-full bg-live"></span>
-                <span class="text-white/85">postgres-16</span>
+                <span class="text-ink-secondary font-medium">postgres-16</span>
               </div>
               <span class="font-mono text-[11px] text-muted tabular">:5432</span>
             </button>
@@ -145,20 +168,20 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
       </aside>
 
       <!-- Main Detail Pane -->
-      <div class="flex flex-col bg-[#0F141B] text-left min-h-[340px] sm:min-h-[390px]">
+      <div class="flex flex-col bg-white text-left min-h-[340px] sm:min-h-[390px]">
         <!-- Toolbar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#141B24] px-4 py-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-2.5">
           <div class="flex items-center gap-2">
-            <span class="font-semibold text-xs sm:text-sm text-white">acme-api</span>
-            <span class="rounded-md bg-live/15 px-1.5 py-0.5 font-mono text-[11px] font-medium text-live tabular">:8080</span>
-            <span class="hidden sm:inline rounded-md bg-white/[0.06] px-1.5 py-0.5 font-mono text-[10px] text-muted">Supervised</span>
+            <span id="demo-header-name" class="font-semibold text-xs sm:text-sm text-ink">acme-api</span>
+            <span id="demo-header-port" class="rounded-md bg-live/10 border border-live/20 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-live tabular">:8080</span>
+            <span id="demo-header-badge" class="hidden sm:inline rounded-md bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] text-muted">Supervised</span>
           </div>
 
-          <div class="flex items-center gap-1.5 text-[11px]">
-            <button type="button" data-demo-tab="console" class="demo-tab-btn rounded-md bg-white/12 px-2.5 py-1 font-medium text-white cursor-pointer">Logs</button>
-            <button type="button" data-demo-tab="notes" class="demo-tab-btn rounded-md px-2.5 py-1 font-medium text-muted hover:text-white cursor-pointer">Notes</button>
-            <button type="button" data-demo-tab="saved" class="demo-tab-btn rounded-md px-2.5 py-1 font-medium text-muted hover:text-white cursor-pointer">Project</button>
-            <span class="hidden sm:inline-flex items-center gap-1 rounded-md border border-live/30 bg-live/12 px-2.5 py-1 font-medium text-live">
+          <div class="flex items-center gap-1 text-[11px]">
+            <button type="button" data-demo-tab="console" class="demo-tab-btn rounded-md bg-white border border-slate-200 shadow-2xs px-2.5 py-1 font-semibold text-ink cursor-pointer">Logs</button>
+            <button type="button" data-demo-tab="notes" class="demo-tab-btn rounded-md border border-transparent px-2.5 py-1 font-medium text-muted hover:text-ink cursor-pointer">Notes</button>
+            <button type="button" data-demo-tab="saved" class="demo-tab-btn rounded-md border border-transparent px-2.5 py-1 font-medium text-muted hover:text-ink cursor-pointer">Project</button>
+            <span class="hidden sm:inline-flex items-center gap-1 ml-1 rounded-md border border-live/30 bg-live/10 px-2.5 py-1 font-semibold text-live">
               Copy for AI
             </span>
           </div>
@@ -167,33 +190,33 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
         <!-- Scene 1: Live Logs -->
         <div data-demo-panel="console" class="flex-1 p-4 font-mono text-[11px] sm:text-xs leading-relaxed space-y-2 overflow-hidden">
           <div class="flex items-start gap-2.5 text-muted">
-            <span class="shrink-0 text-white/35 tabular">09:41:02.114</span>
-            <span class="shrink-0 rounded bg-focus/15 px-1.5 text-[10px] text-focus">INFO</span>
-            <span class="text-white/85">GET <span class="text-focus">/api/v1/projects</span> <span class="text-live">200</span> 11ms request_id=req_01J9A4</span>
+            <span class="shrink-0 text-slate-400 tabular">09:41:02.114</span>
+            <span class="shrink-0 rounded bg-focus/10 px-1.5 text-[10px] font-semibold text-focus">INFO</span>
+            <span class="text-ink">GET <span class="text-focus font-medium">/api/v1/projects</span> <span class="text-live font-semibold">200</span> 11ms request_id=req_01J9A4</span>
           </div>
           <div class="flex items-start gap-2.5 text-muted">
-            <span class="shrink-0 text-white/35 tabular">09:41:03.402</span>
-            <span class="shrink-0 rounded bg-white/10 px-1.5 text-[10px] text-muted">SQL</span>
-            <span class="text-white/85">
-              <span class="text-focus">SELECT</span> id, name, port <span class="text-focus">FROM</span> projects <span class="text-focus">WHERE</span> org_id = <span class="text-live">$1</span>;
+            <span class="shrink-0 text-slate-400 tabular">09:41:03.402</span>
+            <span class="shrink-0 rounded bg-slate-200/80 px-1.5 text-[10px] font-semibold text-ink-secondary">SQL</span>
+            <span class="text-ink">
+              <span class="text-focus font-semibold">SELECT</span> id, name, port <span class="text-focus font-semibold">FROM</span> projects <span class="text-focus font-semibold">WHERE</span> org_id = <span class="text-live font-semibold">$1</span>;
             </span>
           </div>
-          <div class="rounded-lg border border-white/10 bg-[#151D28] p-2.5">
+          <div class="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
             <div class="flex items-center justify-between text-[10px] text-muted mb-1">
               <span>JSON · expanded inline</span>
-              <span class="text-focus">Cmd+Shift+N → Notes</span>
+              <span class="text-focus font-medium">Cmd+Shift+N → Notes</span>
             </div>
-            <pre class="text-[11px] text-white/90 overflow-x-auto">{`{ "event": "session.refresh", "user": { "id": 42, "plan": "pro" }, "ports": [5173, 5174, 8080] }`}</pre>
+            <pre class="text-[11px] text-ink overflow-x-auto">{`{ "event": "session.refresh", "user": { "id": 42, "plan": "pro" }, "ports": [5173, 5174, 8080] }`}</pre>
           </div>
-          <div class="flex items-start gap-2.5 rounded-lg border border-red-500/25 bg-red-500/[0.08] p-2.5">
-            <span class="shrink-0 text-white/40 tabular">09:41:05.819</span>
-            <span class="shrink-0 rounded bg-red-500/25 px-1.5 text-[10px] font-semibold text-red-300">ERR</span>
-            <div class="text-red-200/95">
-              <div>TypeError: Cannot read properties of undefined (reading 'customerId')</div>
-              <div class="text-[10px] text-red-200/65 mt-0.5 pl-3">at resolveBillingAccount (src/billing/accounts.ts:48:19)</div>
+          <div class="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-2.5">
+            <span class="shrink-0 text-red-400 tabular">09:41:05.819</span>
+            <span class="shrink-0 rounded bg-red-100 px-1.5 text-[10px] font-semibold text-red-700">ERR</span>
+            <div class="text-red-900">
+              <div class="font-medium">TypeError: Cannot read properties of undefined (reading 'customerId')</div>
+              <div class="text-[10px] text-red-700/80 mt-0.5 pl-3">at resolveBillingAccount (src/billing/accounts.ts:48:19)</div>
             </div>
           </div>
-          <div class="flex items-center justify-between pt-2 text-[10px] text-muted/80 border-t border-white/5">
+          <div class="flex items-center justify-between pt-2 text-[10px] text-muted border-t border-slate-100">
             <span class="inline-flex items-center gap-1.5">
               <span class="h-1.5 w-1.5 rounded-full bg-live live-dot"></span>
               Streaming live · 5,000 line buffer
@@ -204,54 +227,54 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
 
         <!-- Scene 2: Notes Editor -->
         <div data-demo-panel="notes" class="hidden flex-1 p-4 font-mono text-[11px] sm:text-xs leading-relaxed space-y-2.5">
-          <div class="flex items-center justify-between text-[10px] text-muted border-b border-white/10 pb-2">
-            <span>Autosaved Notes · Local syntax & folding</span>
-            <span class="text-live">Copied for Claude Code ✓</span>
+          <div class="flex items-center justify-between text-[10px] text-muted border-b border-slate-200 pb-2">
+            <span>Autosaved Notes · Local syntax &amp; folding</span>
+            <span class="text-live font-semibold">Copied for Claude Code ✓</span>
           </div>
-          <div class="grid grid-cols-[24px_1fr] gap-2 text-white/90">
-            <span class="text-white/30 select-none text-right">1</span>
-            <span><span class="text-muted">▾</span> <span class="text-white/90">{`{ "data": [{ "id": 1 }, { "id": 2 }] }`}</span></span>
-            <span class="text-white/30 select-none text-right">2</span>
-            <span><span class="text-focus">SELECT</span> * <span class="text-focus">FROM</span> users <span class="text-focus">WHERE</span> id = <span class="text-live">42</span>;</span>
-            <span class="text-white/30 select-none text-right">3</span>
-            <span>prisma.subscription.<span class="text-live">findMany</span>({`{ where: { active: true } }`})</span>
-            <span class="text-white/30 select-none text-right">4</span>
-            <span class="text-red-300">TypeError: invalid customerId</span>
-            <span class="text-white/30 select-none text-right">5</span>
+          <div class="grid grid-cols-[24px_1fr] gap-2 text-ink">
+            <span class="text-slate-400 select-none text-right">1</span>
+            <span><span class="text-muted">▾</span> <span class="text-ink">{`{ "data": [{ "id": 1 }, { "id": 2 }] }`}</span></span>
+            <span class="text-slate-400 select-none text-right">2</span>
+            <span><span class="text-focus font-semibold">SELECT</span> * <span class="text-focus font-semibold">FROM</span> users <span class="text-focus font-semibold">WHERE</span> id = <span class="text-live font-semibold">42</span>;</span>
+            <span class="text-slate-400 select-none text-right">3</span>
+            <span>prisma.subscription.<span class="text-live font-semibold">findMany</span>({`{ where: { active: true } }`})</span>
+            <span class="text-slate-400 select-none text-right">4</span>
+            <span class="text-red-700 font-medium">TypeError: invalid customerId</span>
+            <span class="text-slate-400 select-none text-right">5</span>
             <span class="text-muted pl-4">at resolveBillingAccount (accounts.ts:48:19)</span>
           </div>
         </div>
 
         <!-- Scene 3: Saved Project & Docker -->
         <div data-demo-panel="saved" class="hidden flex-1 p-4 text-xs space-y-3">
-          <div class="flex items-center justify-between border-b border-white/10 pb-2">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
             <div>
-              <div class="font-semibold text-white">Create Project from Selection…</div>
+              <div class="font-semibold text-ink">Create Project from Selection…</div>
               <div class="text-[11px] text-muted">Prefilled from running ports · Exportable as mprocs.yaml</div>
             </div>
-            <span class="rounded-md bg-live px-2.5 py-1 font-semibold text-[#07120B] text-[11px]">Save Stack</span>
+            <span class="rounded-md bg-live px-2.5 py-1 font-semibold text-white text-[11px]">Save Stack</span>
           </div>
           <div class="space-y-2 font-mono text-[11px]">
-            <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#151D28] px-3 py-2">
+            <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
               <div>
-                <div class="text-white font-medium">web (main)</div>
+                <div class="text-ink font-semibold">web (main)</div>
                 <div class="text-muted text-[10px]">npm run dev · ~/acme-web</div>
               </div>
-              <span class="text-live tabular">:5173</span>
+              <span class="text-live font-semibold tabular">:5173</span>
             </div>
-            <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#151D28] px-3 py-2">
+            <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
               <div>
-                <div class="text-white font-medium">api</div>
+                <div class="text-ink font-semibold">api</div>
                 <div class="text-muted text-[10px]">node api-server.mjs · ~/acme-web</div>
               </div>
-              <span class="text-live tabular">:8080</span>
+              <span class="text-live font-semibold tabular">:8080</span>
             </div>
-            <div class="flex items-center justify-between rounded-lg border border-white/10 bg-[#151D28] px-3 py-2">
+            <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
               <div>
-                <div class="text-white font-medium">docker compose</div>
+                <div class="text-ink font-semibold">docker compose</div>
                 <div class="text-muted text-[10px]">postgres-16, redis-7</div>
               </div>
-              <span class="text-focus tabular">:5432, :6379</span>
+              <span class="text-focus font-semibold tabular">:5432, :6379</span>
             </div>
           </div>
         </div>
@@ -260,27 +283,55 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
 
     <!-- Subtle Scene Switcher Indicator -->
     <div class="mt-3.5 flex items-center justify-center gap-2 text-[11px] font-mono text-muted">
-      <button type="button" data-demo-pill="console" class="demo-pill rounded-full border border-live/40 bg-live/15 px-2.5 py-0.5 text-live cursor-pointer">Live Logs</button>
-      <button type="button" data-demo-pill="notes" class="demo-pill rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-muted hover:text-white cursor-pointer">Notes & AI</button>
-      <button type="button" data-demo-pill="saved" class="demo-pill rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-muted hover:text-white cursor-pointer">Saved Stacks</button>
+      <button type="button" data-demo-pill="console" class="demo-pill rounded-full border border-live/30 bg-live/10 px-2.5 py-0.5 font-semibold text-live cursor-pointer">Live Logs</button>
+      <button type="button" data-demo-pill="notes" class="demo-pill rounded-full border border-slate-200 bg-white/80 px-2.5 py-0.5 text-muted hover:text-ink cursor-pointer">Notes &amp; AI</button>
+      <button type="button" data-demo-pill="saved" class="demo-pill rounded-full border border-slate-200 bg-white/80 px-2.5 py-0.5 text-muted hover:text-ink cursor-pointer">Saved Stacks</button>
     </div>
   </div>
 )}
 
 <script>
+  const container = document.getElementById('hero-demo-container');
   const panels = document.querySelectorAll<HTMLElement>('[data-demo-panel]');
   const tabBtns = document.querySelectorAll<HTMLElement>('[data-demo-tab]');
   const pills = document.querySelectorAll<HTMLElement>('[data-demo-pill]');
-  const sidebarItems = document.querySelectorAll<HTMLElement>('[data-demo-scene]');
+  const sidebarItems = document.querySelectorAll<HTMLButtonElement>('[data-demo-scene]');
+  const headerName = document.getElementById('demo-header-name');
+  const headerPort = document.getElementById('demo-header-port');
+  const headerBadge = document.getElementById('demo-header-badge');
 
   if (panels.length > 0) {
-    const order = ['console', 'notes', 'saved'];
+    const order = ['console', 'notes', 'saved'] as const;
+    const defaultSidebarByScene: Record<string, string> = {
+      console: 'api',
+      notes: 'vite-main',
+      saved: 'postgres',
+    };
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let idx = 0;
     let timer: ReturnType<typeof setInterval> | null = null;
+    let isHovered = false;
 
-    const showScene = (name: string) => {
-      const target = order.includes(name) ? name : 'console';
-      idx = order.indexOf(target);
+    const highlightSidebar = (sidebarId: string) => {
+      sidebarItems.forEach((item) => {
+        const active = item.dataset.sidebarId === sidebarId;
+        item.setAttribute('aria-pressed', active ? 'true' : 'false');
+        item.classList.toggle('bg-focus/10', active);
+        item.classList.toggle('border-focus/30', active);
+        item.classList.toggle('border-transparent', !active);
+        item.classList.toggle('hover:bg-slate-200/60', !active);
+
+        if (active) {
+          if (headerName && item.dataset.processName) headerName.textContent = item.dataset.processName;
+          if (headerPort && item.dataset.processPort) headerPort.textContent = item.dataset.processPort;
+          if (headerBadge && item.dataset.processBadge) headerBadge.textContent = item.dataset.processBadge;
+        }
+      });
+    };
+
+    const showScene = (name: string, explicitSidebarId?: string) => {
+      const target = (order as readonly string[]).includes(name) ? name : 'console';
+      idx = order.indexOf(target as (typeof order)[number]);
 
       panels.forEach((p) => {
         p.classList.toggle('hidden', p.dataset.demoPanel !== target);
@@ -288,29 +339,55 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
 
       tabBtns.forEach((b) => {
         const active = b.dataset.demoTab === target;
-        b.classList.toggle('bg-white/12', active);
-        b.classList.toggle('text-white', active);
+        b.classList.toggle('bg-white', active);
+        b.classList.toggle('border-slate-200', active);
+        b.classList.toggle('shadow-2xs', active);
+        b.classList.toggle('font-semibold', active);
+        b.classList.toggle('text-ink', active);
+        b.classList.toggle('border-transparent', !active);
+        b.classList.toggle('font-medium', !active);
         b.classList.toggle('text-muted', !active);
       });
 
       pills.forEach((p) => {
         const active = p.dataset.demoPill === target;
-        p.classList.toggle('border-live/40', active);
-        p.classList.toggle('bg-live/15', active);
+        p.classList.toggle('border-live/30', active);
+        p.classList.toggle('bg-live/10', active);
+        p.classList.toggle('font-semibold', active);
         p.classList.toggle('text-live', active);
-        p.classList.toggle('border-white/10', !active);
-        p.classList.toggle('bg-white/[0.04]', !active);
+        p.classList.toggle('border-slate-200', !active);
+        p.classList.toggle('bg-white/80', !active);
         p.classList.toggle('text-muted', !active);
       });
+
+      highlightSidebar(explicitSidebarId || defaultSidebarByScene[target] || 'api');
+    };
+
+    const stopAuto = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
     };
 
     const startAuto = () => {
-      if (timer) clearInterval(timer);
+      stopAuto();
+      if (prefersReducedMotion || isHovered) return;
       timer = setInterval(() => {
         idx = (idx + 1) % order.length;
         showScene(order[idx]);
       }, 5000);
     };
+
+    container?.addEventListener('mouseenter', () => {
+      isHovered = true;
+      stopAuto();
+    });
+
+    container?.addEventListener('mouseleave', () => {
+      isHovered = false;
+      startAuto();
+    });
 
     tabBtns.forEach((b) =>
       b.addEventListener('click', () => {
@@ -328,8 +405,8 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
 
     sidebarItems.forEach((item) =>
       item.addEventListener('click', () => {
-        const scene = item.dataset.demoScene === 'saved' ? 'saved' : 'console';
-        showScene(scene);
+        const scene = item.dataset.demoScene || 'console';
+        showScene(scene, item.dataset.sidebarId);
         startAuto();
       })
     );

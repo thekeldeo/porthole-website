@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { siteConfig } from '../data/site';
 
 interface Props {
   title?: string;
@@ -8,9 +9,9 @@ interface Props {
 }
 
 const {
-  title = 'Porthole — End “port already in use” and terminal tab chaos on macOS.',
-  description = 'Free, native macOS menu bar app and live log console. Fix port conflicts from scattered terminals and AI agents, spot forgotten ports eating RAM and CPU, start multi-service projects in one click, and inspect logs with built-in JSON & SQL formatting.',
-  ogImage = '/images/og-card.png',
+  title = siteConfig.defaultTitle,
+  description = siteConfig.defaultDescription,
+  ogImage = siteConfig.ogImage,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
@@ -22,7 +23,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0F141B" />
+    <meta name="theme-color" content="#F8FAFC" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
@@ -51,7 +52,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
       rel="stylesheet"
     />
   </head>
-  <body class="min-h-screen bg-canvas text-white antialiased selection:bg-live/25">
+  <body class="min-h-screen bg-canvas text-ink antialiased selection:bg-live/15 selection:text-ink">
     <slot />
   </body>
 </html>

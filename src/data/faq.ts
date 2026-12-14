@@ -63,6 +63,6 @@ export const faqItems: FaqItem[] = [
   {
     question: 'How do I uninstall Porthole?',
     answer:
-      'Quit Porthole from the menu bar and drag Porthole.app from /Applications to the Trash. If you installed via Homebrew, run brew uninstall --cask --zap porthole to remove preferences and local saved state cleanly.',
+      'Quit Porthole from the menu bar and drag Porthole.app from /Applications to the Trash.',
   },
 ];
