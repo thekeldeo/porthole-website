@@ -1,47 +1,126 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Navbar from '../../components/Navbar.astro';
-import Footer from '../../components/Footer.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { getGuideBySlug } from '../../data/guides';
+
+const guide = getGuideBySlug('find-process-on-port-mac');
 ---
 
-<BaseLayout
-  title="How to find and stop what is using a port on macOS — Porthole"
-  description="Use lsof in Terminal or Porthole in your macOS menu bar to inspect listening TCP ports, see which repo owns them, and stop or restart local servers."
+<GuideLayout
+  guide={guide}
+  ctaHeading="Stop hunting PIDs in Terminal—see every Mac port in one click"
+  ctaSummary="Porthole resolves every listening TCP port back to its working directory, Git branch or worktree, Docker container, and live logs—in a 4.3 MB native Swift 6 app."
 >
-  <Navbar />
-  <main class="pt-32 pb-24 px-4">
-    <article class="mx-auto max-w-[740px] space-y-6 text-sm sm:text-[15px] leading-relaxed text-muted">
-      <a href="/guides/" class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
-        ← All Guides
-      </a>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-ink leading-tight">
-        How to find and stop what is using a port on macOS
-      </h1>
-      <p>
-        When a dev server fails with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">EADDRINUSE: address already in use :::3000</code>,
-        you can inspect the owning process directly in Terminal or manage it from your menu bar with Porthole.
-      </p>
+  <div class="rounded-xl border border-live/25 bg-live/[0.06] p-4 sm:p-5 text-ink">
+    <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-live">Quick Answer</p>
+    <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+      Run <code class="font-mono text-ink bg-white/80 px-1.5 py-0.5 rounded border border-slate-200">lsof -nP -iTCP:3000 -sTCP:LISTEN</code> in Terminal to inspect only the process listening on port <code class="font-mono text-ink">3000</code>, verify its command and folder, then stop it cleanly with <code class="font-mono text-ink">kill &lt;PID&gt;</code>. Always include <code class="font-mono text-ink">-sTCP:LISTEN</code> so you do not accidentally target browsers or clients connected to that port.
+    </p>
+  </div>
 
-      <h2 class="pt-4 text-xl font-bold text-ink">1. The manual Terminal way</h2>
-      <pre class="overflow-x-auto rounded-xl border border-slate-200 bg-surface p-4 font-mono text-xs text-ink shadow-2xs"><code>{`# Find the PID listening on port 3000
+  <p>
+    On macOS, localhost ports accumulate quietly. You leave a Vite server running in one terminal tab, spin up a Postgres container in Docker or OrbStack, let an AI coding agent test a branch in another directory, and suddenly your next launch fails with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">EADDRINUSE: address already in use</code>. Knowing how to inspect and clean up listening TCP ports reliably saves minutes every day—and understanding a few macOS-specific edge cases prevents you from killing the wrong process.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">1. The exact Terminal commands to inspect a port</h2>
+  <p>
+    macOS ships with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof</code> (list open files) built in. Passing the right flags makes the output both fast and safe to read. Replace <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">3000</code> with whichever port you want to check:
+  </p>
+
+  <CodeBlock
+    label="Find listening process on port 3000"
+    code={`# Show only processes in LISTEN state on TCP port 3000
 lsof -nP -iTCP:3000 -sTCP:LISTEN
 
-# Stop it gracefully (replace PID)
-kill <PID>`}</code></pre>
-      <p>
-        The downside of <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof</code> is that it only shows a generic binary name like
-        <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">node</code> or <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">python3</code>—not which
-        Git branch, worktree, or project folder spawned it.
-      </p>
+# List EVERY listening TCP port owned by your user across your Mac
+lsof -nP -iTCP -sTCP:LISTEN`}
+  />
 
-      <h2 class="pt-4 text-xl font-bold text-ink">2. The menu bar way with Porthole</h2>
-      <p>
-        Porthole resolves each listening TCP port back to its working directory, parent runner, and Git worktree, then
-        sorts them into <strong class="text-ink">Dev</strong>, <strong class="text-ink">Databases</strong>,
-        <strong class="text-ink">Docker</strong>, and <strong class="text-ink">Other</strong> tabs. From one
-        popover you can open the folder in your editor, stream live logs in Porthole Console, or stop and restart the server.
+  <p>
+    Each flag in that command matters on macOS:
+  </p>
+  <ul class="list-disc pl-5 space-y-2">
+    <li><code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">-n</code> skips reverse DNS hostname lookups, preventing multi-second stalls when macOS resolves local interfaces.</li>
+    <li><code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">-P</code> displays numeric port numbers (<code class="font-mono text-ink">:3000</code> or <code class="font-mono text-ink">:5000</code>) instead of translating them into <code class="font-mono text-ink">/etc/services</code> names like <code class="font-mono text-ink">hbci</code> or <code class="font-mono text-ink">commplex-main</code>.</li>
+    <li><code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">-sTCP:LISTEN</code> restricts results strictly to server sockets accepting connections, filtering out Chrome tabs, Postman windows, and <code class="font-mono text-ink">curl</code> clients that have an <code class="font-mono text-ink">ESTABLISHED</code> connection to the port.</li>
+  </ul>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">2. Verify the project folder before killing the PID</h2>
+  <p>
+    The catch with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof</code> is that the <code class="font-mono text-ink">COMMAND</code> column truncates names and prints generic runtimes like <code class="font-mono text-ink">node</code>, <code class="font-mono text-ink">python3</code>, or <code class="font-mono text-ink">ruby</code>. If you have three repositories open, you cannot tell which project owns PID <code class="font-mono text-ink">48219</code> from the first table alone. Before terminating anything, inspect its full command line, memory usage, and working directory (<code class="font-mono text-ink">cwd</code>):
+  </p>
+
+  <CodeBlock
+    label="Inspect command, RAM/CPU, working directory, and stop cleanly"
+    code={`# Inspect full command, parent PID, CPU%, and memory for PID 48219
+ps -p 48219 -o pid,ppid,user,%cpu,%mem,command
+
+# Check which repo or directory launched the process
+lsof -a -p 48219 -d cwd -Fn
+
+# Request a graceful shutdown first (allows DB/socket cleanup)
+kill 48219
+
+# Only force-kill if the process hangs after SIGTERM
+kill -9 48219`}
+  />
+
+  <p>
+    Prefer plain <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">kill &lt;PID&gt;</code> (<code class="font-mono text-ink">SIGTERM</code>) over <code class="font-mono text-ink">kill -9</code> (<code class="font-mono text-ink">SIGKILL</code>). Frameworks like Next.js, Vite, and FastAPI register cleanup hooks on <code class="font-mono text-ink">SIGTERM</code> to shut down child workers and release lock files cleanly. Sending <code class="font-mono text-ink">kill -9</code> immediately terminates the parent process and can leave child workers orphaned in the background.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">3. Five macOS port edge cases that trip people up</h2>
+  <p>
+    Even when you run the right <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof</code> command, macOS has five quirks that regularly confuse developers:
+  </p>
+
+  <div class="space-y-4">
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">AirPlay Receiver holding ports 5000 and 7000</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        On macOS Monterey and later, Apple’s <code class="font-mono text-ink">ControlCenter</code> process listens on TCP ports <code class="font-mono text-ink">5000</code> and <code class="font-mono text-ink">7000</code> for AirPlay Receiver. Flask, Docker registry, and local webhook servers frequently collide with port <code class="font-mono text-ink">5000</code>. Killing <code class="font-mono text-ink">ControlCenter</code> does not free the port because <code class="font-mono text-ink">launchd</code> restarts it immediately. Either bind your dev server to another port (such as <code class="font-mono text-ink">5001</code>) or disable <strong class="text-ink">AirPlay Receiver</strong> in <strong class="text-ink">System Settings → General → AirDrop &amp; Handoff</strong>.
       </p>
-    </article>
-  </main>
-  <Footer />
-</BaseLayout>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">IPv4 (<code class="font-mono text-ink">127.0.0.1</code>) vs. IPv6 (<code class="font-mono text-ink">::1</code> / <code class="font-mono text-ink">:::3000</code>) collisions</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Node.js and Vite default to binding <code class="font-mono text-ink">::1</code> or dual-stack <code class="font-mono text-ink">*:3000</code>, while Go, Python, and Docker often bind <code class="font-mono text-ink">127.0.0.1:3000</code>. Two processes can occasionally appear on the same port number across IPv4 and IPv6 interfaces, causing <code class="font-mono text-ink">http://localhost:3000</code> in a browser to hit a different server than <code class="font-mono text-ink">http://127.0.0.1:3000</code>. Always check the <code class="font-mono text-ink">NAME</code> column in <code class="font-mono text-ink">lsof</code> for <code class="font-mono text-ink">127.0.0.1</code> versus <code class="font-mono text-ink">[::1]</code> or <code class="font-mono text-ink">*</code>.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Docker Desktop, OrbStack, and Lima proxy sockets</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        When a database or API runs inside a container, <code class="font-mono text-ink">lsof</code> only reports the VM proxy binary (<code class="font-mono text-ink">com.docker.backend</code> or <code class="font-mono text-ink">orbstack-helper</code>), hiding which container owns <code class="font-mono text-ink">:5432</code> or <code class="font-mono text-ink">:8080</code>. Worse, killing the proxy PID can destabilize other running containers or trigger immediate restarts if Compose sets <code class="font-mono text-ink">restart: unless-stopped</code>. Inspect mapped containers with <code class="font-mono text-ink">{'docker ps --format "table {{.Names}}\\t{{.Ports}}"'}</code> and stop the specific container instead.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Root-owned daemons hidden from non-sudo lsof</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Without <code class="font-mono text-ink">sudo</code>, <code class="font-mono text-ink">lsof</code> only inspects sockets owned by your macOS user account. Privileged system services or Homebrew formulas started via <code class="font-mono text-ink">sudo brew services</code> (especially on ports below <code class="font-mono text-ink">1024</code> like <code class="font-mono text-ink">:80</code> or <code class="font-mono text-ink">:443</code>) will not show up unless you check with elevated privileges.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Suspended background jobs (<code class="font-mono text-ink">Ctrl+Z</code>)</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Pressing <code class="font-mono text-ink">Ctrl+Z</code> in <code class="font-mono text-ink">zsh</code> pauses a dev server instead of exiting it. Its listening socket stays bound in <code class="font-mono text-ink">LISTEN</code> state, blocking the port while requests hang indefinitely. Run <code class="font-mono text-ink">jobs</code> in that shell—or look up the stopped process by port—so you actually terminate it rather than leaving it frozen.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">4. The one-click menu bar workflow with Porthole</h2>
+  <p>
+    Memorizing <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof</code> flags works for one-off checks, but juggling multiple repositories, Git worktrees, Docker databases, and AI agent sessions turns Terminal port hunting into daily friction.
+  </p>
+  <p>
+    <strong class="text-ink">Porthole</strong> inspects user-owned listening ports via standard macOS <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">libproc</code> and <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">sysctl</code> APIs—without <code class="font-mono text-ink">sudo</code> or Full Disk Access—and automatically resolves each port back to its working directory, parent runner, Git branch or worktree, and Docker Compose service.
+  </p>
+  <ul class="list-disc pl-5 space-y-2">
+    <li><strong class="text-ink">Four focused tabs:</strong> Ports are separated cleanly into <strong class="text-ink">Dev</strong>, <strong class="text-ink">Databases</strong> (25+ auto-detected local and container engines), <strong class="text-ink">Docker</strong>, and <strong class="text-ink">Other</strong> so infrastructure containers never clutter your app ports.</li>
+    <li><strong class="text-ink">Sort by RAM and CPU:</strong> Open <strong class="text-ink">Porthole Console</strong> to search any running process by port, PID, command, or path, sort by live memory or CPU usage, and shut down forgotten servers draining your battery.</li>
+    <li><strong class="text-ink">Instant context actions:</strong> Open the owning project directly in your editor, Terminal, or Finder, stream live logs, or stop and restart the server without touching raw PIDs.</li>
+  </ul>
+</GuideLayout>

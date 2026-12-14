@@ -10,9 +10,60 @@ import WorkflowBento from '../components/WorkflowBento.astro';
 import TrustGrid from '../components/TrustGrid.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import Footer from '../components/Footer.astro';
+import { siteConfig } from '../data/site';
+import { faqItems } from '../data/faq';
+
+const softwareApplicationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: siteConfig.name,
+  operatingSystem: siteConfig.macosRequirement,
+  applicationCategory: 'DeveloperApplication',
+  softwareVersion: siteConfig.version.replace(/^v/, ''),
+  fileSize: siteConfig.appSize,
+  url: siteConfig.siteUrl,
+  downloadUrl: siteConfig.dmgUrl,
+  installUrl: siteConfig.releasesUrl,
+  codeRepository: siteConfig.githubUrl,
+  license: `${siteConfig.githubUrl}/blob/main/LICENSE`,
+  screenshot: new URL(siteConfig.ogImage, siteConfig.siteUrl).href,
+  description: siteConfig.defaultDescription,
+  isAccessibleForFree: true,
+  featureList: [
+    'Menu bar listening TCP port radar grouped by Git repository and worktree',
+    'Automatic detection for 25+ local, Docker, OrbStack, and Lima databases',
+    'Unified 60fps live log console across supervised processes, Docker, files, and macOS Unified Logging',
+    'Inline JSON, SQL, Prisma, Mongoose, Sequelize, TypeORM, and stack trace formatting',
+    'Autosaved Notes editor with Copy for AI and direct Claude Code, Codex, Gemini CLI, and OpenCode handoff',
+    'One-click Start All saved projects with mprocs.yaml import and export',
+  ],
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  author: {
+    '@type': 'Person',
+    name: 'thekeldeo',
+    url: 'https://github.com/thekeldeo',
+  },
+};
+
+const faqPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 ---
 
-<BaseLayout>
+<BaseLayout structuredData={[softwareApplicationSchema, faqPageSchema]}>
   <Navbar />
   <main>
     <Hero />

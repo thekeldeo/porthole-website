@@ -2,20 +2,31 @@
 import '../styles/global.css';
 import { siteConfig } from '../data/site';
 
+export type JsonLdSchema = Record<string, unknown>;
+
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  structuredData?: JsonLdSchema | JsonLdSchema[];
 }
 
 const {
   title = siteConfig.defaultTitle,
   description = siteConfig.defaultDescription,
   ogImage = siteConfig.ogImage,
+  ogType = 'website',
+  structuredData,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const ogImageURL = new URL(ogImage, Astro.site);
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? siteConfig.siteUrl);
+const ogImageURL = new URL(ogImage, Astro.site ?? siteConfig.siteUrl);
+const schemas = structuredData
+  ? Array.isArray(structuredData)
+    ? structuredData
+    : [structuredData]
+  : [];
 ---
 
 <!doctype html>
@@ -32,7 +43,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180.png" />
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -51,8 +62,18 @@ const ogImageURL = new URL(ogImage, Astro.site);
       href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+
+    {schemas.map((schema) => (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(schema).replace(/</g, '\\u003c')}
+      />
+    ))}
   </head>
   <body class="min-h-screen bg-canvas text-ink antialiased selection:bg-live/15 selection:text-ink">
     <slot />
+    <script>
+      import '../scripts/clipboard';
+    </script>
   </body>
 </html>

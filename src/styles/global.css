@@ -87,3 +87,11 @@
     animation: none;
   }
 }
+
+[data-copy-text][data-copied='true'] [data-copy-icon] {
+  display: none;
+}
+
+[data-copy-text]:not([data-copied='true']) [data-copied-icon] {
+  display: none;
+}

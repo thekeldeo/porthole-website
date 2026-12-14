@@ -1,40 +1,119 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Navbar from '../../components/Navbar.astro';
-import Footer from '../../components/Footer.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { getGuideBySlug } from '../../data/guides';
+
+const guide = getGuideBySlug('git-worktree-local-servers');
 ---
 
-<BaseLayout
-  title="Managing localhost dev servers across Git worktrees — Porthole"
-  description="How to run parallel feature branches and AI-agent Git worktrees without losing track of localhost ports or launch commands."
+<GuideLayout
+  guide={guide}
+  ctaHeading="Group every localhost port by Git repo and worktree automatically"
+  ctaSummary="Porthole resolves listening TCP ports back to each branch or worktree, shows live logs side by side, and saves running servers into 1-click Start All projects."
 >
-  <Navbar />
-  <main class="pt-32 pb-24 px-4">
-    <article class="mx-auto max-w-[740px] space-y-6 text-sm sm:text-[15px] leading-relaxed text-muted">
-      <a href="/guides/" class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
-        ← All Guides
-      </a>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-ink leading-tight">
-        Managing localhost dev servers across multiple Git worktrees
-      </h1>
-      <p>
-        Running two or three Git worktrees at once—one for <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">main</code>, one for a
-        feature branch, and one for an AI coding agent—quickly turns into a maze of anonymous
-        <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">localhost:5173</code>, <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">:5174</code>, and
-        <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">:8080</code> tabs.
+  <div class="rounded-xl border border-live/25 bg-live/[0.06] p-4 sm:p-5 text-ink">
+    <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-live">Quick Answer</p>
+    <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+      Give each Git worktree its own explicit <code class="font-mono text-ink bg-white/80 px-1.5 py-0.5 rounded border border-slate-200">PORT</code> offset (for example <code class="font-mono text-ink">:5173</code> on <code class="font-mono text-ink">main</code> and <code class="font-mono text-ink">:5174</code> on <code class="font-mono text-ink">feat/billing</code>), map every listening PID back to its working directory and Git branch, and remove orphaned background servers before running <code class="font-mono text-ink">git worktree remove</code>.
+    </p>
+  </div>
+
+  <p>
+    Git worktrees let you check out multiple branches simultaneously in separate directories without stashing work or re-installing <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">node_modules</code> over and over. They are especially popular when pairing with AI coding agents or reviewing a teammate’s pull request while keeping your main branch running.
+  </p>
+  <p>
+    The moment you run dev servers inside two or three worktrees at once, however, localhost becomes confusing. Your browser has tabs open to <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">localhost:5173</code>, <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">:5174</code>, and <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">:8080</code>, while <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof</code> shows a wall of anonymous <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">node</code> processes with no indication of which branch owns which port.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">1. Setting up parallel worktrees with predictable ports</h2>
+  <p>
+    Rather than letting Vite or Next.js silently fall back to random incremental ports, assign deterministic ports when starting a worktree server so API proxies, OAuth callbacks, and CORS rules remain predictable:
+  </p>
+
+  <CodeBlock
+    label="Create a feature worktree and run on a dedicated port"
+    code={`# Add a sibling worktree for a new branch without disturbing main
+git worktree add ../acme-web-billing -b feat/billing
+
+# Start main on :5173 and the feature worktree on :5174
+PORT=5173 npm --prefix ../acme-web run dev
+PORT=5174 npm --prefix ../acme-web-billing run dev -- --port 5174`}
+  />
+
+  <p>
+    Notice that Vite ignores a generic <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">PORT</code> environment variable unless you configure <code class="font-mono text-ink">server.port</code> in <code class="font-mono text-ink">vite.config.ts</code> or pass <code class="font-mono text-ink">--port 5174</code> explicitly, whereas Next.js reads <code class="font-mono text-ink">-p 3001</code> or <code class="font-mono text-ink">PORT=3001</code>. Keeping a consistent offset scheme (such as <code class="font-mono text-ink">+1</code> or <code class="font-mono text-ink">+10</code> per worktree) helps avoid accidental collisions.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">2. Mapping listening ports back to Git branches in Terminal</h2>
+  <p>
+    If you forget which terminal tab launched <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">:5174</code> or an agent left a server running after closing a window, you can trace each listening port back to its directory and Git branch from zsh:
+  </p>
+
+  <CodeBlock
+    label="Map every listening port to its directory and Git branch"
+    code={`# Inspect listening ports and resolve each PID's working directory + Git branch
+for pid in $(lsof -nP -iTCP -sTCP:LISTEN -t | sort -u); do
+  port=$(lsof -nP -a -p "$pid" -iTCP -sTCP:LISTEN -Fn | sed -n 's/^n.*://p' | head -n1)
+  dir=$(lsof -a -p "$pid" -d cwd -Fn | sed -n 's/^n//p')
+  branch=$(git -C "$dir" rev-parse --abbrev-ref HEAD 2>/dev/null || echo "-")
+  printf "PID %-6s :%-5s  %-18s  %s\\n" "$pid" "$port" "$branch" "$dir"
+done`}
+  />
+
+  <p>
+    When you are done with a worktree, verify no orphaned servers still have open handles inside that folder before removing it:
+  </p>
+
+  <CodeBlock
+    label="Check worktrees and clean up safely"
+    code={`# List active worktrees and check for processes still running inside one
+git worktree list
+lsof +D ../acme-web-billing
+
+# Remove a finished worktree and prune stale admin metadata
+git worktree remove ../acme-web-billing
+git worktree prune`}
+  />
+
+  <h2 class="pt-3 text-xl font-bold text-ink">3. Four macOS worktree edge cases to watch for</h2>
+
+  <div class="space-y-4">
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Orphaned servers holding deleted directories</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        If you delete a worktree directory (<code class="font-mono text-ink">rm -rf</code> or <code class="font-mono text-ink">git worktree remove --force</code>) while its dev server is still running, macOS keeps the open inode and listening socket alive. The server continues serving stale memory on <code class="font-mono text-ink">:5174</code> and consumes RAM until you explicitly kill its PID.
       </p>
-      <h2 class="pt-4 text-xl font-bold text-ink">Automatic worktree grouping</h2>
-      <p>
-        Porthole inspects each listening process's working directory, detects the underlying Git repository and worktree
-        branch, and groups sibling ports together in both the menu bar popover and Console sidebar.
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Monorepo parent runners hiding the real workspace</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        In Turborepo, pnpm workspaces, or <code class="font-mono text-ink">concurrently</code> setups, the listening socket belongs to a child <code class="font-mono text-ink">node</code> worker whose working directory might point at <code class="font-mono text-ink">apps/web</code> rather than the worktree root. Resolving the parent runner process tree reveals both the package name and the root repository branch.
       </p>
-      <h2 class="pt-4 text-xl font-bold text-ink">Save live ports as a reusable stack</h2>
-      <p>
-        Select multiple running processes in Porthole Console, right-click, and choose
-        <strong class="text-ink">Create Project from Selection…</strong>. Porthole prefills each launch command,
-        working directory, and port—and lets you export the whole setup to <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">mprocs.yaml</code>.
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Docker Compose &amp; database port clashes across worktrees</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Two Git worktrees sharing the same <code class="font-mono text-ink">docker-compose.yml</code> cannot bind Postgres (<code class="font-mono text-ink">:5432</code>) and Redis (<code class="font-mono text-ink">:6379</code>) on the host simultaneously. Either run one shared Compose database stack in <code class="font-mono text-ink">main</code> while pointing worktrees to distinct database names, or parameterize host port mappings with <code class="font-mono text-ink">COMPOSE_PROJECT_NAME</code> and <code class="font-mono text-ink">.env.local</code>.
       </p>
-    </article>
-  </main>
-  <Footer />
-</BaseLayout>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Silent Vite auto-increment breaking API proxies</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Without <code class="font-mono text-ink">strictPort: true</code>, Vite bumps <code class="font-mono text-ink">:5173</code> to <code class="font-mono text-ink">:5174</code> silently if <code class="font-mono text-ink">main</code> is already running. That can mismatch hardcoded <code class="font-mono text-ink">CORS_ORIGIN</code> or OAuth redirect URLs on your backend API until you inspect which port each branch actually bound.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">4. Automatic worktree grouping &amp; 1-click stacks in Porthole</h2>
+  <p>
+    Instead of running a bash loop every time you switch branches, <strong class="text-ink">Porthole</strong> resolves every listening TCP port back to its working directory, parent runner, Git repository, and active worktree branch automatically.
+  </p>
+  <ul class="list-disc pl-5 space-y-2">
+    <li><strong class="text-ink">Clear branch separation:</strong> The menu bar popover and Porthole Console sidebar group sibling servers by repo and worktree—making <code class="font-mono text-ink">acme-web · main (:5173)</code> vs. <code class="font-mono text-ink">acme-web · feat/billing (:5174)</code> unmistakable at a glance.</li>
+    <li><strong class="text-ink">Dedicated DB &amp; Docker tabs:</strong> Shared Postgres, Redis, and Qdrant containers appear automatically in the <strong class="text-ink">DB</strong> tab, keeping your <strong class="text-ink">Dev</strong> worktree list clean.</li>
+    <li><strong class="text-ink">Save live processes into 1-click projects:</strong> Select your running servers in Porthole Console, right-click, and choose <strong class="text-ink">Create Project from Selection…</strong> (or <strong class="text-ink">Add to Project</strong>). Porthole prefills each launch command, working directory, and port, lets you import or export <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">mprocs.yaml</code>, and gives you <strong class="text-ink">Start All</strong> / <strong class="text-ink">Stop All</strong> controls right in the menu bar.</li>
+  </ul>
+</GuideLayout>

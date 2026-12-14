@@ -1,14 +1,21 @@
 ---
 import fs from 'node:fs';
 import path from 'node:path';
+import { siteConfig } from '../data/site';
 
+const versionTag = siteConfig.version.replace(/^v/, '');
 const mediaDir = path.resolve(process.cwd(), 'public/media');
-const mp4Exists = fs.existsSync(path.join(mediaDir, 'demo-v0.1.0.mp4'));
-const webmExists = fs.existsSync(path.join(mediaDir, 'demo-v0.1.0.webm'));
-const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg'));
+const mp4File = `demo-v${versionTag}.mp4`;
+const webmFile = `demo-v${versionTag}.webm`;
+const posterFile = `demo-poster-v${versionTag}.jpg`;
+
+const mp4Exists = fs.existsSync(path.join(mediaDir, mp4File));
+const webmExists = fs.existsSync(path.join(mediaDir, webmFile));
+const posterExists = fs.existsSync(path.join(mediaDir, posterFile));
+const hasVideoMedia = mp4Exists || webmExists;
 ---
 
-{mp4Exists ? (
+{hasVideoMedia ? (
   <div class="overflow-hidden rounded-[22px] border border-slate-200 bg-surface shadow-[0_24px_64px_rgba(15,23,42,0.12)]">
     <video
       autoplay
@@ -16,11 +23,12 @@ const posterExists = fs.existsSync(path.join(mediaDir, 'demo-poster-v0.1.0.jpg')
       loop
       playsinline
       preload="metadata"
-      poster={posterExists ? '/media/demo-poster-v0.1.0.jpg' : undefined}
+      poster={posterExists ? `/media/${posterFile}` : undefined}
+      aria-label="Porthole macOS menu bar port manager and live log console demo"
       class="block w-full aspect-[16/10] object-cover"
     >
-      {webmExists && <source src="/media/demo-v0.1.0.webm" type="video/webm" />}
-      <source src="/media/demo-v0.1.0.mp4" type="video/mp4" />
+      {webmExists && <source src={`/media/${webmFile}`} type="video/webm" />}
+      {mp4Exists && <source src={`/media/${mp4File}`} type="video/mp4" />}
     </video>
   </div>
 ) : (

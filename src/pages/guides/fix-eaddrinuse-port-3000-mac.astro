@@ -1,0 +1,115 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { getGuideBySlug } from '../../data/guides';
+
+const guide = getGuideBySlug('fix-eaddrinuse-port-3000-mac');
+---
+
+<GuideLayout
+  guide={guide}
+  ctaHeading="Never hit EADDRINUSE :::3000 blindly again"
+  ctaSummary="See every listening port on your Mac—including hidden Node workers, AI-agent servers, and Docker containers—and stop or restart them in one click from your menu bar."
+>
+  <div class="rounded-xl border border-live/25 bg-live/[0.06] p-4 sm:p-5 text-ink">
+    <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-live">Quick Answer</p>
+    <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+      To fix <code class="font-mono text-ink bg-white/80 px-1.5 py-0.5 rounded border border-slate-200">Error: listen EADDRINUSE: address already in use :::3000</code> on macOS, inspect the listening server PID with <code class="font-mono text-ink">lsof -nP -iTCP:3000 -sTCP:LISTEN</code>, verify its project folder, and stop it with <code class="font-mono text-ink">kill &lt;PID&gt;</code>. Avoid running <code class="font-mono text-ink">lsof -i:3000</code> without <code class="font-mono text-ink">-sTCP:LISTEN</code> or you may kill open browser tabs instead of the server.
+    </p>
+  </div>
+
+  <p>
+    Few errors interrupt flow faster than <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Error: listen EADDRINUSE: address already in use :::3000</code> (or <code class="font-mono text-ink">:5173</code> / <code class="font-mono text-ink">:8080</code>) right when you launch Next.js, Node.js, Vite, or a backend API. You close the terminal tab you thought owned the port, try again, and hit the exact same error.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">1. The 30-second Terminal fix (without killing Chrome)</h2>
+  <p>
+    Many copy-pasted snippets online tell you to run <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">kill -9 $(lsof -t -i:3000)</code>. On macOS, that is a trap: without <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">-sTCP:LISTEN</code>, <code class="font-mono text-ink">lsof -i:3000</code> returns every client socket connected to port 3000—including Google Chrome, Arc, Safari, or VS Code helper processes. Always filter strictly for the <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">LISTEN</code> state first:
+  </p>
+
+  <CodeBlock
+    label="Safely find and stop the process listening on :3000"
+    code={`# 1. Show only the process listening on port 3000
+lsof -nP -iTCP:3000 -sTCP:LISTEN
+
+# 2. Verify which project and command own that PID
+ps -p <PID> -o pid,ppid,%cpu,%mem,command
+lsof -a -p <PID> -d cwd -Fn
+
+# 3. Stop the server gracefully (use kill -9 only if it refuses to exit)
+kill <PID>`}
+  />
+
+  <p>
+    If you have verified the PID is genuinely an orphaned local dev server and want a safe one-liner that only targets <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">LISTEN</code> sockets on port <code class="font-mono text-ink">3000</code>, run:
+  </p>
+
+  <CodeBlock
+    label="Safe single-command listener cleanup for port 3000"
+    code={`# Send SIGTERM only to PIDs in LISTEN state on TCP port 3000
+lsof -nP -t -iTCP:3000 -sTCP:LISTEN | xargs -r kill`}
+  />
+
+  <p>
+    Note that macOS BSD <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">xargs</code> ignores <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">-r</code> on older versions or treats empty input cleanly; if your shell warns on <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">-r</code>, inspect with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof -nP -iTCP:3000 -sTCP:LISTEN</code> first and run <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">kill &lt;PID&gt;</code> manually. After stopping the process, re-run <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof -nP -iTCP:3000 -sTCP:LISTEN</code> and confirm it prints no output before restarting your server; if the same port immediately reappears under a new PID, either a process manager (such as <code class="font-mono text-ink">launchd</code> or Docker’s restart policy) respawned it or a child worker is still running.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">2. Why EADDRINUSE :::3000 keeps coming back on macOS</h2>
+  <p>
+    Understanding the six most common macOS culprits explains why closing a terminal window often leaves <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">:::3000</code> blocked:
+  </p>
+
+  <div class="space-y-4">
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">1. What the triple colon (<code class="font-mono text-ink">:::3000</code>) means</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        In Node.js and Next.js, <code class="font-mono text-ink">:::3000</code> indicates an IPv6 wildcard socket (<code class="font-mono text-ink">::</code>) that on macOS typically accepts both IPv6 and IPv4 traffic via dual-stack mapping. If another process already bound <code class="font-mono text-ink">127.0.0.1:3000</code> or <code class="font-mono text-ink">[::1]:3000</code>, binding <code class="font-mono text-ink">:::3000</code> fails with <code class="font-mono text-ink">EADDRINUSE</code> even when you expected <code class="font-mono text-ink">127.0.0.1</code> to be separate.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">2. Suspended servers from pressing <code class="font-mono text-ink">Ctrl+Z</code></h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Accidentally hitting <code class="font-mono text-ink">Ctrl+Z</code> instead of <code class="font-mono text-ink">Ctrl+C</code> in zsh sends <code class="font-mono text-ink">SIGTSTP</code>, suspending <code class="font-mono text-ink">next dev</code> in the background. The kernel keeps port <code class="font-mono text-ink">3000</code> bound in <code class="font-mono text-ink">LISTEN</code> state while the server stops responding. Run <code class="font-mono text-ink">fg</code> followed by <code class="font-mono text-ink">Ctrl+C</code> in that shell, or kill its PID.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">3. Detached child workers (<code class="font-mono text-ink">next-server</code>, <code class="font-mono text-ink">nodemon</code>, <code class="font-mono text-ink">pnpm</code>)</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Package managers and watchers often spawn a child <code class="font-mono text-ink">node</code> worker that actually opens port <code class="font-mono text-ink">3000</code>. If you force-kill the parent <code class="font-mono text-ink">npm</code> or <code class="font-mono text-ink">turbo</code> wrapper with <code class="font-mono text-ink">kill -9</code>, the child worker gets reparented to <code class="font-mono text-ink">launchd</code> (<code class="font-mono text-ink">PPID 1</code>) and keeps holding <code class="font-mono text-ink">:::3000</code> invisibly.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">4. Docker Desktop or OrbStack container port mappings</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        If a container publishes <code class="font-mono text-ink">-p 3000:3000</code>, <code class="font-mono text-ink">lsof</code> points at <code class="font-mono text-ink">com.docker.backend</code> or <code class="font-mono text-ink">orbstack-helper</code>. Check <code class="font-mono text-ink">docker ps</code> before touching the PID—if the container uses <code class="font-mono text-ink">restart: unless-stopped</code>, stop the container via Docker Compose instead of killing the Mac proxy process.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">5. Background servers left behind by AI coding agents</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Claude Code, Codex, and terminal agents frequently start <code class="font-mono text-ink">npm run dev</code> in the background to verify UI or API behavior and forget to shut it down when the task finishes—leaving a zombie server listening on <code class="font-mono text-ink">:3000</code> across Git worktrees.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">6. Switching ports temporarily vs. fixing the root collision</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Passing <code class="font-mono text-ink">PORT=3001 npm run dev</code> gets you unstuck immediately, but leaves the forgotten process chewing RAM and battery in the background. Cleaning up the stale listener keeps local OAuth redirects, webhook tunnels, and memory usage clean.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">3. Spot and clear EADDRINUSE from your menu bar with Porthole</h2>
+  <p>
+    Rather than typing <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof</code> and <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">ps</code> every time <code class="font-mono text-ink">EADDRINUSE :::3000</code> hits, <strong class="text-ink">Porthole</strong> keeps a live count of every active localhost port right in your macOS menu bar.
+  </p>
+  <ul class="list-disc pl-5 space-y-2">
+    <li><strong class="text-ink">See the exact repo and branch:</strong> Click the menu bar icon to see whether <code class="font-mono text-ink">:3000</code> belongs to <code class="font-mono text-ink">main</code>, a feature Git worktree, an AI agent’s directory, or a Docker container.</li>
+    <li><strong class="text-ink">Stop or inspect logs in one click:</strong> Open the process in <strong class="text-ink">Porthole Console</strong> to inspect its live logs and RAM/CPU usage, or stop/restart it cleanly without ever risking a browser socket.</li>
+    <li><strong class="text-ink">Prevent multi-service tab clutter:</strong> Save your frontend, API, and Docker Compose stack via <strong class="text-ink">Create Project from Selection…</strong> and start or stop everything together in one click.</li>
+  </ul>
+</GuideLayout>

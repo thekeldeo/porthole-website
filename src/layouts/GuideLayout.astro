@@ -1,0 +1,110 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import Navbar from '../components/Navbar.astro';
+import Footer from '../components/Footer.astro';
+import GuideDownloadCta from '../components/GuideDownloadCta.astro';
+import { getRelatedGuides, type GuideMeta } from '../data/guides';
+import { siteConfig } from '../data/site';
+
+interface Props {
+  guide: GuideMeta;
+  ctaHeading?: string;
+  ctaSummary?: string;
+}
+
+const { guide, ctaHeading, ctaSummary } = Astro.props;
+const canonicalURL = new URL(guide.href, Astro.site ?? siteConfig.siteUrl);
+const relatedGuides = getRelatedGuides(guide.slug, 2);
+
+const techArticleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: guide.title,
+  description: guide.description,
+  url: canonicalURL.href,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': canonicalURL.href,
+  },
+  image: new URL(siteConfig.ogImage, siteConfig.siteUrl).href,
+  datePublished: guide.publishedAt,
+  dateModified: guide.updatedAt,
+  inLanguage: 'en-US',
+  proficiencyLevel: 'Beginner to Intermediate',
+  dependencies: siteConfig.macosRequirement,
+  author: {
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: siteConfig.siteUrl,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: siteConfig.name,
+    url: siteConfig.siteUrl,
+    logo: {
+      '@type': 'ImageObject',
+      url: new URL('/images/logo-240.png', siteConfig.siteUrl).href,
+    },
+  },
+  about: {
+    '@type': 'SoftwareApplication',
+    name: siteConfig.name,
+    operatingSystem: siteConfig.macosRequirement,
+    applicationCategory: 'DeveloperApplication',
+    url: siteConfig.siteUrl,
+  },
+};
+---
+
+<BaseLayout
+  title={`${guide.title} — Porthole`}
+  description={guide.description}
+  ogType="article"
+  structuredData={techArticleSchema}
+>
+  <Navbar />
+  <main class="pt-32 pb-24 px-4">
+    <div class="mx-auto max-w-[740px]">
+      <article class="space-y-6 text-sm sm:text-[15px] leading-relaxed text-muted">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <a href="/guides/" class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
+            ← All Guides
+          </a>
+          <span class="font-mono text-[11px] text-muted">
+            {guide.eyebrow} · {guide.readingTime}
+          </span>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-ink leading-tight">
+          {guide.title}
+        </h1>
+
+        <slot />
+      </article>
+
+      <GuideDownloadCta heading={ctaHeading} summary={ctaSummary} />
+
+      <section aria-label="Related guides" class="mt-10 border-t border-slate-200 pt-8">
+        <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted">
+          More macOS Localhost Guides
+        </p>
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {relatedGuides.map((related) => (
+            <a
+              href={related.href}
+              class="group block rounded-2xl border border-slate-200 bg-surface p-5 shadow-2xs transition-all hover:border-slate-300 hover:shadow-sm"
+            >
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-live">
+                {related.eyebrow}
+              </p>
+              <h3 class="mt-1.5 text-sm font-bold text-ink group-hover:text-focus transition-colors">
+                {related.title}
+              </h3>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

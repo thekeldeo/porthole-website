@@ -1,5 +1,6 @@
 ---
 import HeroDemo from './HeroDemo.astro';
+import HomebrewInstallPill from './HomebrewInstallPill.astro';
 import { siteConfig } from '../data/site';
 
 interface Props {
@@ -66,9 +67,17 @@ const {
         Download for Mac
       </a>
 
+      <!-- One-click copyable Homebrew install pill -->
+      <HomebrewInstallPill />
+
       <!-- Metadata Trust Line -->
-      <p class="mt-1 font-mono text-xs text-muted tabular">
-        Free · Open Source · <a href="/changelog/" class="underline decoration-slate-300 underline-offset-4 hover:text-ink transition-colors">{version}</a> · {siteConfig.macosRequirement}
+      <p class="mt-0.5 font-mono text-xs text-muted tabular">
+        Free · Open Source · <a href="/changelog/" class="underline decoration-slate-300 underline-offset-4 hover:text-ink transition-colors">{version}</a> · {siteConfig.macosRequirement} · Ad-hoc signed
+      </p>
+
+      <!-- Transparent Pre-Notarization Install Note -->
+      <p class="max-w-[540px] text-[11px] leading-relaxed text-muted/90">
+        Pre-notarization release: Homebrew skips Gatekeeper quarantine automatically. Using the DMG? Drag to <code class="font-mono text-ink">/Applications</code> and click <strong class="font-medium text-ink">Open Anyway</strong> in System Settings (<a href="/#faq" class="underline decoration-slate-300 underline-offset-2 hover:text-ink transition-colors">details</a>) or <a href={`${siteConfig.githubUrl}#build-test-and-run`} target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-ink transition-colors">build from source</a>.
       </p>
     </div>
   </div>

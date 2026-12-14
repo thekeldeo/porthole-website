@@ -79,6 +79,7 @@ const tabsWithAssets = featureTabs.map((tab) => {
                   src={tab.image}
                   alt={tab.imageAlt}
                   loading="lazy"
+                  decoding="async"
                   class="block w-full aspect-[16/10] object-cover"
                 />
               ) : (

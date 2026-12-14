@@ -58,11 +58,11 @@ export const faqItems: FaqItem[] = [
   {
     question: 'How do I open Porthole if macOS Gatekeeper warns on first launch?',
     answer:
-      'Early open-source releases (v0.1.0) are ad-hoc signed. If macOS displays an unidentified developer prompt, open System Settings → Privacy & Security and click Open Anyway, or run xattr -cr /Applications/Porthole.app once in Terminal. You can also build directly from source with ./scripts/bundle-app.sh.',
+      'Early open-source releases (v0.1.0) are ad-hoc signed while Apple Developer ID notarization is being finalized. Install via Homebrew with brew install --cask --no-quarantine thekeldeo/tap/porthole to skip quarantine automatically, or after dragging Porthole.app from the DMG into /Applications, open System Settings → Privacy & Security and click Open Anyway (or run xattr -dr com.apple.quarantine /Applications/Porthole.app once in Terminal). You can also build directly from source with ./scripts/bundle-app.sh release.',
   },
   {
     question: 'How do I uninstall Porthole?',
     answer:
-      'Quit Porthole from the menu bar and drag Porthole.app from /Applications to the Trash.',
+      'If you installed Porthole via Homebrew, run brew uninstall --zap porthole. Otherwise quit Porthole from the menu bar and drag Porthole.app from /Applications to the Trash.',
   },
 ];

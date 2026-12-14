@@ -1,0 +1,114 @@
+---
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { getGuideBySlug } from '../../data/guides';
+
+const guide = getGuideBySlug('claude-code-git-worktree-ports');
+---
+
+<GuideLayout
+  guide={guide}
+  ctaHeading="Run parallel AI coding agents without localhost port chaos"
+  ctaSummary="Porthole groups agent-spawned servers by Git worktree, monitors 25+ local and Docker databases, sorts background RAM/CPU hogs, and exports clean errors back to Claude Code or Codex in 1 click."
+>
+  <div class="rounded-xl border border-live/25 bg-live/[0.06] p-4 sm:p-5 text-ink">
+    <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-live">Quick Answer</p>
+    <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+      Give each parallel Claude Code, Codex, Gemini CLI, or OpenCode session its own Git worktree and port block (for example <code class="font-mono text-ink bg-white/80 px-1.5 py-0.5 rounded border border-slate-200">PORT=3001</code> / <code class="font-mono text-ink">VITE_PORT=5174</code>), isolate database schemas or Compose project names, and audit background listeners after each agent run so orphaned dev servers do not block future sessions or drain MacBook battery.
+    </p>
+  </div>
+
+  <p>
+    Running multiple AI coding agents in parallel across Git worktrees is one of the fastest ways to ship features on macOS: one Claude Code or Codex session builds billing in <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">wt-billing</code> while another fixes auth in <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">wt-auth</code> and your main branch stays untouched.
+  </p>
+  <p>
+    The catch appears as soon as two agents start verifying their work locally. Both run <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">npm run dev</code> or integration tests at once, triggering <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">EADDRINUSE</code> collisions, silently auto-incrementing Vite to <code class="font-mono text-ink">:5174</code>, colliding on Postgres <code class="font-mono text-ink">:5432</code>, or leaving background Node servers running long after the agent exits.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">1. Isolate ports when launching agent worktrees</h2>
+  <p>
+    Create a dedicated worktree per agent task and tell the agent in its prompt (or <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">.env.local</code> inside the worktree) which ports it owns so two agents never race for <code class="font-mono text-ink">:3000</code> or <code class="font-mono text-ink">:5173</code>:
+  </p>
+
+  <CodeBlock
+    label="Create isolated agent worktrees with distinct .env.local ports"
+    code={`# Create two parallel worktrees from main
+git worktree add ../acme-wt-auth -b agent/auth
+git worktree add ../acme-wt-billing -b agent/billing
+
+# Assign dedicated ports per worktree before launching Claude Code or Codex
+printf "PORT=3001\\nVITE_PORT=5174\\nAPI_PORT=8081\\n" > ../acme-wt-auth/.env.local
+printf "PORT=3002\\nVITE_PORT=5175\\nAPI_PORT=8082\\n" > ../acme-wt-billing/.env.local
+
+# Launch agent sessions inside each worktree directory
+cd ../acme-wt-auth && claude`}
+  />
+
+  <p>
+    Notice that <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">git worktree add</code> does not copy untracked <code class="font-mono text-ink">.env</code> files or install <code class="font-mono text-ink">node_modules</code>. Copying your base env template and overriding <code class="font-mono text-ink">PORT</code> and <code class="font-mono text-ink">DATABASE_URL</code> up front prevents an agent from booting against production-like or sibling worktree defaults.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">2. Audit orphaned agent servers and memory hogs on macOS</h2>
+  <p>
+    When an agent spawns a background dev server to curl an endpoint or run Playwright, that server often survives after the tool call completes. Periodically check which listening processes are running across your worktrees and how much RAM they are using:
+  </p>
+
+  <CodeBlock
+    label="Audit active localhost listeners and memory across agent worktrees"
+    code={`# Show all listening TCP ports owned by your user
+lsof -nP -iTCP -sTCP:LISTEN
+
+# Check memory and CPU for common local dev runtimes spawned by agents
+ps -eo pid,ppid,%cpu,%mem,rss,command | grep -E "node|vite|next|uvicorn|python"
+
+# Clean up stale worktree references after removing agent directories
+git worktree prune`}
+  />
+
+  <h2 class="pt-3 text-xl font-bold text-ink">3. Four multi-agent localhost edge cases on macOS</h2>
+
+  <div class="space-y-4">
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Shared Postgres &amp; Redis containers (<code class="font-mono text-ink">:5432</code> / <code class="font-mono text-ink">:6379</code>)</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Even if each agent uses a separate HTTP port, both worktrees often point to the same Homebrew Postgres or Docker/OrbStack container on <code class="font-mono text-ink">:5432</code>. When agent A runs a migration while agent B seeds test users, tests fail unpredictably. Give each worktree a distinct database name (for example <code class="font-mono text-ink">acme_auth</code> vs. <code class="font-mono text-ink">acme_billing</code>) on that container or separate Compose stacks.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Wrong-port verification in headless browsers</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        If agent B tries to start Vite on <code class="font-mono text-ink">:5173</code> while <code class="font-mono text-ink">main</code> already occupies <code class="font-mono text-ink">:5173</code>, Vite silently opens <code class="font-mono text-ink">:5174</code>—yet the agent may still open or curl <code class="font-mono text-ink">http://localhost:5173</code> and end up testing your <code class="font-mono text-ink">main</code> branch instead of its own worktree changes.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Zombie background daemons draining battery</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Three forgotten Next.js and Vite dev servers plus a Docker Compose stack quietly eat gigabytes of unified memory and keep your MacBook’s CPU warm all afternoon—long after you closed the terminal tabs where those agents ran.
+      </p>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Noisy scrollback when feeding failures back to agents</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        When an agent’s API server crashes, digging through the right worktree terminal and pasting 500 lines of raw logs burns context tokens. Isolating the failing trace plus formatted JSON/SQL payloads gets the agent to the root cause on the first follow-up turn.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">4. How Porthole closes the loop for AI-native workflows</h2>
+  <p>
+    <strong class="text-ink">Porthole</strong> was built specifically for multi-worktree, AI-assisted macOS workflows—running in 4.3 MB natively in Swift 6 with zero Electron overhead or telemetry:
+  </p>
+  <ul class="list-disc pl-5 space-y-2">
+    <li><strong class="text-ink">Worktree-grouped port radar:</strong> Every listening server in your menu bar and Console sidebar is automatically grouped by repository and Git worktree (<code class="font-mono text-ink">acme-web · agent/auth :5174</code> vs. <code class="font-mono text-ink">acme-web · agent/billing :5175</code>).</li>
+    <li><strong class="text-ink">Dedicated DB tab:</strong> Postgres, Redis, MongoDB, Qdrant, and 25+ local or Docker/OrbStack databases are grouped automatically in the <strong class="text-ink">DB</strong> tab so you can inspect data infrastructure without cluttering your worktree servers.</li>
+    <li><strong class="text-ink">Sort by RAM &amp; CPU:</strong> Spot forgotten agent-spawned processes consuming memory in <strong class="text-ink">Porthole Console</strong> and shut them down in one click.</li>
+    <li><strong class="text-ink">Save repeatable stacks with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">mprocs.yaml</code>:</strong> When a feature worktree needs a frontend, API, and background worker running together for manual testing or agent verification, select those live processes and choose <strong class="text-ink">Create Project from Selection…</strong> so you can start or stop the entire worktree stack together.</li>
+    <li><strong class="text-ink">1-click Copy for AI:</strong> Inspect formatted JSON, SQL, Prisma, and stack traces inline, drop clues into Notes (<code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Shift+N</code>), and click <strong class="text-ink">Copy for AI</strong> or launch straight into <strong class="text-ink">Claude Code</strong>, <strong class="text-ink">Codex</strong>, <strong class="text-ink">Gemini CLI</strong>, or <strong class="text-ink">OpenCode</strong>.</li>
+  </ul>
+  <p>
+    Once an agent branch is merged, remember to stop any remaining processes inside that folder from the menu bar before running <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">git worktree remove</code> so your Mac never retains orphaned dev servers pointing at deleted directories.
+  </p>
+</GuideLayout>

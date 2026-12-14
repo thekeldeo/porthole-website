@@ -1,13 +1,12 @@
 import type { APIRoute } from 'astro';
 import { siteConfig } from '../data/site';
+import { guides } from '../data/guides';
 
 const pages = [
   '/',
   '/changelog/',
   '/guides/',
-  '/guides/find-process-on-port-mac/',
-  '/guides/git-worktree-local-servers/',
-  '/guides/ai-agent-log-context/',
+  ...guides.map((guide) => guide.href),
 ];
 
 export const GET: APIRoute = () => {

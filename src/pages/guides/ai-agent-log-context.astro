@@ -1,41 +1,117 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Navbar from '../../components/Navbar.astro';
-import Footer from '../../components/Footer.astro';
+import GuideLayout from '../../layouts/GuideLayout.astro';
+import CodeBlock from '../../components/CodeBlock.astro';
+import { getGuideBySlug } from '../../data/guides';
+
+const guide = getGuideBySlug('ai-agent-log-context');
 ---
 
-<BaseLayout
-  title="Sending local server and Docker logs to AI coding agents — Porthole"
-  description="Use Porthole Console Notes and Copy for AI to send clean, structured local logs to Claude Code, Codex, Gemini CLI, and OpenCode."
+<GuideLayout
+  guide={guide}
+  ctaHeading="Capture clean errors, format JSON & SQL inline, and hand off to AI in 1 click"
+  ctaSummary="Stream logs across local apps and Docker containers in Porthole Console, press Cmd+Shift+N to collect clues in Notes, and send structured Markdown directly to Claude Code, Codex, Gemini CLI, or OpenCode."
 >
-  <Navbar />
-  <main class="pt-32 pb-24 px-4">
-    <article class="mx-auto max-w-[740px] space-y-6 text-sm sm:text-[15px] leading-relaxed text-muted">
-      <a href="/guides/" class="inline-flex items-center gap-1.5 text-xs font-mono text-muted hover:text-ink transition-colors">
-        ← All Guides
-      </a>
-      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-[-0.03em] text-ink leading-tight">
-        Sending local server &amp; Docker logs to Claude Code, Codex, and Gemini CLI
-      </h1>
-      <p>
-        Pasting 500 lines of raw terminal scrollback wastes tokens and buries the actual failure. Porthole lets you
-        filter live logs by text or severity, inspect JSON/SQL inline, and export only the relevant context.
+  <div class="rounded-xl border border-live/25 bg-live/[0.06] p-4 sm:p-5 text-ink">
+    <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-live">Quick Answer</p>
+    <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
+      Never paste hundreds of lines of raw terminal scrollback into an AI prompt. Strip ANSI noise, keep only the failing stack trace plus the preceding HTTP request and SQL/JSON payload, or use <strong class="text-ink">Porthole Console</strong> (<code class="font-mono text-ink">Cmd+Shift+N</code> → <strong class="text-ink">Notes</strong> → <strong class="text-ink">Copy for AI</strong>) to export clean Markdown directly to Claude Code, Codex, Gemini CLI, or OpenCode.
+    </p>
+  </div>
+
+  <p>
+    Debugging a full-stack bug with an AI coding agent usually breaks down at the clipboard step. You hunt across five terminal tabs for the API server and Docker database container, copy 400 lines of mixed Vite HMR updates, health-check spam, and minified JSON logs, paste them into your prompt, and watch the agent burn context tokens guessing which line actually caused the failure.
+  </p>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">1. Filtering local &amp; Docker logs cleanly in Terminal</h2>
+  <p>
+    When capturing logs manually from macOS Terminal or Docker Compose, isolate the failure window, strip ANSI escape sequences that confuse Markdown parsers, and copy only the high-signal lines into the macOS clipboard with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">pbcopy</code>:
+  </p>
+
+  <CodeBlock
+    label="Tail Docker logs cleanly and copy matching errors to macOS clipboard"
+    code={`# Tail recent Docker Compose logs without color codes and filter around errors
+docker compose logs --tail=120 --no-color api postgres \\
+  | grep -n -C 5 -E "ERROR|TypeError|ECONNREFUSED|status=500" \\
+  | pbcopy
+
+# Strip ANSI color codes from a local log file and copy the last 60 lines
+tail -n 60 /tmp/api-stdout.log \\
+  | sed -E 's/\\x1B\\[[0-9;]*[A-Za-z]//g' \\
+  | pbcopy`}
+  />
+
+  <p>
+    Whenever possible, also include the port, working directory, and Git branch alongside the error block so the agent does not have to guess which service or worktree produced the trace. If your terminal server writes errors to <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">stderr</code> while normal requests go to <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">stdout</code>, redirect both streams together when launching locally:
+  </p>
+
+  <CodeBlock
+    label="Combine stdout and stderr in a local dev command before capturing"
+    code={`# Capture both stdout and stderr in one file without losing live terminal output
+npm run dev 2>&1 | tee /tmp/api-combined.log`}
+  />
+
+  <h2 class="pt-3 text-xl font-bold text-ink">2. macOS log capture edge cases you hit in practice</h2>
+
+  <div class="space-y-4">
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Capturing output from a server started in another terminal</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        On macOS, once a server is running inside an existing Terminal or iTerm2 TTY, external tools cannot retroactively attach a pipe to its <code class="font-mono text-ink">stdout</code> without restarting the process. In <strong class="text-ink">Porthole Console</strong>, select that external process and click <strong class="text-ink">Relaunch Supervised</strong>: Porthole restarts it under its own supervisor with the same command and working directory so live output streams immediately into the console and menu bar log drawer.
       </p>
-      <h2 class="pt-4 text-xl font-bold text-ink">Collect clues in Notes</h2>
-      <p>
-        Select log lines across any local server or Docker container and press
-        <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Shift+N</code> to append them to the autosaved
-        <strong class="text-ink">Notes</strong> editor. Notes highlights JSON, SQL, Prisma, Mongoose, Sequelize,
-        TypeORM, and stack traces locally and stays intact even when you switch processes or clear Logs.
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Node.js and npm <code class="font-mono text-ink">stdout</code> vs. <code class="font-mono text-ink">stderr</code> streams</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        For supervised Node and npm commands, Porthole captures <code class="font-mono text-ink">stdout</code> cleanly to keep noisy build progress separate from app logs. If your Node framework writes stack traces or warnings to <code class="font-mono text-ink">stderr</code> and you want both streams unified in Porthole Console, append <code class="font-mono text-ink">2&gt;&amp;1</code> to the saved process’s launch command (for example, <code class="font-mono text-ink">npm run dev 2&gt;&amp;1</code>).
       </p>
-      <h2 class="pt-4 text-xl font-bold text-ink">One-click Copy for AI</h2>
-      <p>
-        Use <strong class="text-ink">Copy for AI</strong> in Porthole Console to copy structured Markdown context to
-        your clipboard—or hand it directly to an installed <strong class="text-ink">Claude Code</strong>,
-        <strong class="text-ink">Codex</strong>, <strong class="text-ink">Gemini CLI</strong>, or
-        <strong class="text-ink">OpenCode</strong> CLI.
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Correlating API tracebacks with database container errors</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        A <code class="font-mono text-ink">500</code> response in your Node or Python API often originates in a local Postgres, Redis, or Qdrant container—for instance a missing column, connection limit, or lock timeout. Reading only the app terminal misses the root cause, while reading Docker Compose separately loses timestamp alignment.
       </p>
-    </article>
-  </main>
-  <Footer />
-</BaseLayout>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
+      <h3 class="text-base font-bold text-ink">Bounded buffers vs. unbounded scrollback</h3>
+      <p class="mt-1.5 text-sm leading-relaxed text-muted">
+        Large builds can emit thousands of lines per second. Porthole Console retains the latest 5,000 log entries for a single target (or 10,000 across multiple targets), starts Docker containers with up to 400 recent lines, tails log files from the last 64 KiB, and pulls the last two minutes of macOS Unified Logging before streaming live events—keeping memory flat while letting you pause auto-scroll without dropping incoming lines.
+      </p>
+    </div>
+  </div>
+
+  <h2 class="pt-3 text-xl font-bold text-ink">3. Inline formatting, Notes, and 1-click Copy for AI</h2>
+  <p>
+    Instead of bouncing between terminal windows, <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">pbcopy</code> scripts, and browser-based JSON/SQL formatters, <strong class="text-ink">Porthole Console</strong> puts the whole debugging loop in one native Swift 6 window:
+  </p>
+
+  <ul class="list-disc pl-5 space-y-2">
+    <li><strong class="text-ink">Inline JSON, SQL &amp; ORM recognition:</strong> Porthole expands and syntax-highlights JSON payloads, raw SQL queries, Prisma, Mongoose, Sequelize, TypeORM calls, and stack traces locally on your Mac—never executing queries and never sending logs off-device.</li>
+    <li><strong class="text-ink">Collect clues across services in Notes:</strong> Filter Logs by text, severity, or source (Supervised, Docker, Log File, or macOS Unified Logging), select the exact failing lines across your API and database, and press <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Shift+N</code>. Lines append directly to the autosaved <strong class="text-ink">Notes</strong> editor, which stays intact even if you switch processes or clear Logs.</li>
+    <li><strong class="text-ink">Fold noise before exporting:</strong> Collapse verbose JSON arrays or query blocks right in Notes with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Option+[</code> (expand with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Option+]</code>), or search with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+F</code>. When you are ready to copy the whole scratchpad including folded lines, press <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+A</code> then <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+C</code>.</li>
+    <li><strong class="text-ink">Copy for AI or Export to AI…:</strong> Click <strong class="text-ink">Copy for AI</strong> to generate clean Markdown headed with <code class="font-mono text-ink"># Porthole Log Context</code> (including process name, port, branch, and selected lines) ready to paste anywhere—or launch directly into an installed <strong class="text-ink">Claude Code</strong>, <strong class="text-ink">Codex</strong>, <strong class="text-ink">Gemini CLI</strong>, or <strong class="text-ink">OpenCode</strong> session in one step.</li>
+  </ul>
+
+  <p>
+    The exported bundle gives your coding agent only what it needs to trace root cause immediately—for example:
+  </p>
+
+  <CodeBlock
+    label="Example Markdown context exported by Porthole"
+    code={`# Porthole Log Context
+- Process: acme-api (PID 48219 · :8080 · feat/billing)
+- Directory: ~/dev/acme-web
+
+\`\`\`text
+SELECT id, status FROM billing_accounts WHERE org_id = $1;
+TypeError: Cannot read properties of undefined (reading 'customerId')
+    at resolveBillingAccount (src/billing/accounts.ts:48:19)
+\`\`\``}
+  />
+
+  <p>
+    Because syntax recognition, Notes storage, and Markdown export all run locally with zero telemetry, sensitive environment details, SQL fragments, and API payloads never pass through any external web formatter before reaching your chosen CLI agent.
+  </p>
+</GuideLayout>
