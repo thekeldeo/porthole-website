@@ -17,9 +17,9 @@ export const guides: GuideMeta[] = [
     eyebrow: 'LOCALHOST PORTS',
     title: 'How to find and stop what is using a port on macOS',
     description:
-      'Use lsof and ps in Terminal—or Porthole in your macOS menu bar—to inspect listening TCP ports, navigate macOS AirPlay and Docker edge cases, and stop stray local servers.',
+      'Use lsof and ps in Terminal—or Devsport in your macOS menu bar—to inspect listening TCP ports, navigate macOS AirPlay and Docker edge cases, and stop stray local servers.',
     summary:
-      'Exact lsof commands, IPv4/IPv6 and AirPlay/Docker edge cases on macOS, plus how Porthole resolves ports back to Git repos, worktrees, and live logs.',
+      'Exact lsof commands, IPv4/IPv6 and AirPlay/Docker edge cases on macOS, plus how Devsport resolves ports back to Git repos, worktrees, and live logs.',
     publishedAt: '2026-12-12',
     updatedAt: '2026-12-14',
     readingTime: '5 min read',

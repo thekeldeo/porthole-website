@@ -9,12 +9,12 @@ const guide = getGuideBySlug('ai-agent-log-context');
 <GuideLayout
   guide={guide}
   ctaHeading="Capture clean errors, format JSON & SQL inline, and hand off to AI in 1 click"
-  ctaSummary="Stream logs across local apps and Docker containers in Porthole Console, press Cmd+Shift+N to collect clues in Notes, and send structured Markdown directly to Claude Code, Codex, Gemini CLI, or OpenCode."
+  ctaSummary="Stream logs across local apps and Docker containers in Devsport Console, press Cmd+Shift+N to collect clues in Notes, and send structured Markdown directly to Claude Code, Codex, Gemini CLI, or OpenCode."
 >
   <div class="rounded-xl border border-live/25 bg-live/[0.06] p-4 sm:p-5 text-ink">
     <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-live">Quick Answer</p>
     <p class="mt-1.5 text-sm leading-relaxed text-ink-secondary">
-      Never paste hundreds of lines of raw terminal scrollback into an AI prompt. Strip ANSI noise, keep only the failing stack trace plus the preceding HTTP request and SQL/JSON payload, or use <strong class="text-ink">Porthole Console</strong> (<code class="font-mono text-ink">Cmd+Shift+N</code> → <strong class="text-ink">Notes</strong> → <strong class="text-ink">Copy for AI</strong>) to export clean Markdown directly to Claude Code, Codex, Gemini CLI, or OpenCode.
+      Never paste hundreds of lines of raw terminal scrollback into an AI prompt. Strip ANSI noise, keep only the failing stack trace plus the preceding HTTP request and SQL/JSON payload, or use <strong class="text-ink">Devsport Console</strong> (<code class="font-mono text-ink">Cmd+Shift+N</code> → <strong class="text-ink">Notes</strong> → <strong class="text-ink">Copy for AI</strong>) to export clean Markdown directly to Claude Code, Codex, Gemini CLI, or OpenCode.
     </p>
   </div>
 
@@ -56,14 +56,14 @@ npm run dev 2>&1 | tee /tmp/api-combined.log`}
     <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
       <h3 class="text-base font-bold text-ink">Capturing output from a server started in another terminal</h3>
       <p class="mt-1.5 text-sm leading-relaxed text-muted">
-        On macOS, once a server is running inside an existing Terminal or iTerm2 TTY, external tools cannot retroactively attach a pipe to its <code class="font-mono text-ink">stdout</code> without restarting the process. In <strong class="text-ink">Porthole Console</strong>, select that external process and click <strong class="text-ink">Relaunch Supervised</strong>: Porthole restarts it under its own supervisor with the same command and working directory so live output streams immediately into the console and menu bar log drawer.
+        On macOS, once a server is running inside an existing Terminal or iTerm2 TTY, external tools cannot retroactively attach a pipe to its <code class="font-mono text-ink">stdout</code> without restarting the process. In <strong class="text-ink">Devsport Console</strong>, select that external process and click <strong class="text-ink">Relaunch Supervised</strong>: Devsport restarts it under its own supervisor with the same command and working directory so live output streams immediately into the console and menu bar log drawer.
       </p>
     </div>
 
     <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
       <h3 class="text-base font-bold text-ink">Node.js and npm <code class="font-mono text-ink">stdout</code> vs. <code class="font-mono text-ink">stderr</code> streams</h3>
       <p class="mt-1.5 text-sm leading-relaxed text-muted">
-        For supervised Node and npm commands, Porthole captures <code class="font-mono text-ink">stdout</code> cleanly to keep noisy build progress separate from app logs. If your Node framework writes stack traces or warnings to <code class="font-mono text-ink">stderr</code> and you want both streams unified in Porthole Console, append <code class="font-mono text-ink">2&gt;&amp;1</code> to the saved process’s launch command (for example, <code class="font-mono text-ink">npm run dev 2&gt;&amp;1</code>).
+        For supervised Node and npm commands, Devsport captures <code class="font-mono text-ink">stdout</code> cleanly to keep noisy build progress separate from app logs. If your Node framework writes stack traces or warnings to <code class="font-mono text-ink">stderr</code> and you want both streams unified in Devsport Console, append <code class="font-mono text-ink">2&gt;&amp;1</code> to the saved process’s launch command (for example, <code class="font-mono text-ink">npm run dev 2&gt;&amp;1</code>).
       </p>
     </div>
 
@@ -77,21 +77,21 @@ npm run dev 2>&1 | tee /tmp/api-combined.log`}
     <div class="rounded-xl border border-slate-200 bg-surface p-4 sm:p-5">
       <h3 class="text-base font-bold text-ink">Bounded buffers vs. unbounded scrollback</h3>
       <p class="mt-1.5 text-sm leading-relaxed text-muted">
-        Large builds can emit thousands of lines per second. Porthole Console retains the latest 5,000 log entries for a single target (or 10,000 across multiple targets), starts Docker containers with up to 400 recent lines, tails log files from the last 64 KiB, and pulls the last two minutes of macOS Unified Logging before streaming live events—keeping memory flat while letting you pause auto-scroll without dropping incoming lines.
+        Large builds can emit thousands of lines per second. Devsport Console retains the latest 5,000 log entries for a single target (or 10,000 across multiple targets), starts Docker containers with up to 400 recent lines, tails log files from the last 64 KiB, and pulls the last two minutes of macOS Unified Logging before streaming live events—keeping memory flat while letting you pause auto-scroll without dropping incoming lines.
       </p>
     </div>
   </div>
 
   <h2 class="pt-3 text-xl font-bold text-ink">3. Inline formatting, Notes, and 1-click Copy for AI</h2>
   <p>
-    Instead of bouncing between terminal windows, <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">pbcopy</code> scripts, and browser-based JSON/SQL formatters, <strong class="text-ink">Porthole Console</strong> puts the whole debugging loop in one native Swift 6 window:
+    Instead of bouncing between terminal windows, <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">pbcopy</code> scripts, and browser-based JSON/SQL formatters, <strong class="text-ink">Devsport Console</strong> puts the whole debugging loop in one native Swift 6 window:
   </p>
 
   <ul class="list-disc pl-5 space-y-2">
-    <li><strong class="text-ink">Inline JSON, SQL &amp; ORM recognition:</strong> Porthole expands and syntax-highlights JSON payloads, raw SQL queries, Prisma, Mongoose, Sequelize, TypeORM calls, and stack traces locally on your Mac—never executing queries and never sending logs off-device.</li>
+    <li><strong class="text-ink">Inline JSON, SQL &amp; ORM recognition:</strong> Devsport expands and syntax-highlights JSON payloads, raw SQL queries, Prisma, Mongoose, Sequelize, TypeORM calls, and stack traces locally on your Mac—never executing queries and never sending logs off-device.</li>
     <li><strong class="text-ink">Collect clues across services in Notes:</strong> Filter Logs by text, severity, or source (Supervised, Docker, Log File, or macOS Unified Logging), select the exact failing lines across your API and database, and press <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Shift+N</code>. Lines append directly to the autosaved <strong class="text-ink">Notes</strong> editor, which stays intact even if you switch processes or clear Logs.</li>
     <li><strong class="text-ink">Fold noise before exporting:</strong> Collapse verbose JSON arrays or query blocks right in Notes with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Option+[</code> (expand with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Option+]</code>), or search with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+F</code>. When you are ready to copy the whole scratchpad including folded lines, press <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+A</code> then <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+C</code>.</li>
-    <li><strong class="text-ink">Copy for AI or Export to AI…:</strong> Click <strong class="text-ink">Copy for AI</strong> to generate clean Markdown headed with <code class="font-mono text-ink"># Porthole Log Context</code> (including process name, port, branch, and selected lines) ready to paste anywhere—or launch directly into an installed <strong class="text-ink">Claude Code</strong>, <strong class="text-ink">Codex</strong>, <strong class="text-ink">Gemini CLI</strong>, or <strong class="text-ink">OpenCode</strong> session in one step.</li>
+    <li><strong class="text-ink">Copy for AI or Export to AI…:</strong> Click <strong class="text-ink">Copy for AI</strong> to generate clean Markdown headed with <code class="font-mono text-ink"># Devsport Log Context</code> (including process name, port, branch, and selected lines) ready to paste anywhere—or launch directly into an installed <strong class="text-ink">Claude Code</strong>, <strong class="text-ink">Codex</strong>, <strong class="text-ink">Gemini CLI</strong>, or <strong class="text-ink">OpenCode</strong> session in one step.</li>
   </ul>
 
   <p>
@@ -99,8 +99,8 @@ npm run dev 2>&1 | tee /tmp/api-combined.log`}
   </p>
 
   <CodeBlock
-    label="Example Markdown context exported by Porthole"
-    code={`# Porthole Log Context
+    label="Example Markdown context exported by Devsport"
+    code={`# Devsport Log Context
 - Process: acme-api (PID 48219 · :8080 · feat/billing)
 - Directory: ~/dev/acme-web
 

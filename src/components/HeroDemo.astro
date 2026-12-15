@@ -24,7 +24,7 @@ const hasVideoMedia = mp4Exists || webmExists;
       playsinline
       preload="metadata"
       poster={posterExists ? `/media/${posterFile}` : undefined}
-      aria-label="Porthole macOS menu bar port manager and live log console demo"
+      aria-label="Devsport macOS menu bar port manager and live log console demo"
       class="block w-full aspect-[16/10] object-cover"
     >
       {webmExists && <source src={`/media/${webmFile}`} type="video/webm" />}
@@ -41,7 +41,7 @@ const hasVideoMedia = mp4Exists || webmExists;
     <div class="mb-3 sm:mb-4 flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-1.5 text-[11px] text-ink backdrop-blur-md shadow-2xs">
       <div class="flex items-center gap-4">
         <span class="font-semibold text-ink"></span>
-        <span class="font-semibold text-ink">Porthole</span>
+        <span class="font-semibold text-ink">Devsport</span>
         <span class="hidden sm:inline text-muted">File</span>
         <span class="hidden sm:inline text-muted">View</span>
         <span class="hidden sm:inline text-muted">Console</span>
@@ -60,7 +60,7 @@ const hasVideoMedia = mp4Exists || webmExists;
       </div>
     </div>
 
-    <!-- Main macOS Porthole Console Window -->
+    <!-- Main macOS Devsport Console Window -->
     <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
       <!-- Sidebar -->
       <aside class="border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/90 p-3.5 text-left">
@@ -70,7 +70,7 @@ const hasVideoMedia = mp4Exists || webmExists;
             <span class="h-2.5 w-2.5 rounded-full bg-[#FEBC2E] ring-1 ring-black/10"></span>
             <span class="h-2.5 w-2.5 rounded-full bg-[#28C840] ring-1 ring-black/10"></span>
           </div>
-          <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">Porthole Console</span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">Devsport Console</span>
         </div>
 
         <div class="mb-3 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] text-slate-400">

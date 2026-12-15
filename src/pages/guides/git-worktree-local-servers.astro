@@ -9,7 +9,7 @@ const guide = getGuideBySlug('git-worktree-local-servers');
 <GuideLayout
   guide={guide}
   ctaHeading="Group every localhost port by Git repo and worktree automatically"
-  ctaSummary="Porthole resolves listening TCP ports back to each branch or worktree, shows live logs side by side, and saves running servers into 1-click Start All projects."
+  ctaSummary="Devsport resolves listening TCP ports back to each branch or worktree, shows live logs side by side, and saves running servers into 1-click Start All projects."
 >
   <div class="rounded-xl border border-live/25 bg-live/[0.06] p-4 sm:p-5 text-ink">
     <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-live">Quick Answer</p>
@@ -107,13 +107,13 @@ git worktree prune`}
     </div>
   </div>
 
-  <h2 class="pt-3 text-xl font-bold text-ink">4. Automatic worktree grouping &amp; 1-click stacks in Porthole</h2>
+  <h2 class="pt-3 text-xl font-bold text-ink">4. Automatic worktree grouping &amp; 1-click stacks in Devsport</h2>
   <p>
-    Instead of running a bash loop every time you switch branches, <strong class="text-ink">Porthole</strong> resolves every listening TCP port back to its working directory, parent runner, Git repository, and active worktree branch automatically.
+    Instead of running a bash loop every time you switch branches, <strong class="text-ink">Devsport</strong> resolves every listening TCP port back to its working directory, parent runner, Git repository, and active worktree branch automatically.
   </p>
   <ul class="list-disc pl-5 space-y-2">
-    <li><strong class="text-ink">Clear branch separation:</strong> The menu bar popover and Porthole Console sidebar group sibling servers by repo and worktree—making <code class="font-mono text-ink">acme-web · main (:5173)</code> vs. <code class="font-mono text-ink">acme-web · feat/billing (:5174)</code> unmistakable at a glance.</li>
+    <li><strong class="text-ink">Clear branch separation:</strong> The menu bar popover and Devsport Console sidebar group sibling servers by repo and worktree—making <code class="font-mono text-ink">acme-web · main (:5173)</code> vs. <code class="font-mono text-ink">acme-web · feat/billing (:5174)</code> unmistakable at a glance.</li>
     <li><strong class="text-ink">Dedicated DB &amp; Docker tabs:</strong> Shared Postgres, Redis, and Qdrant containers appear automatically in the <strong class="text-ink">DB</strong> tab, keeping your <strong class="text-ink">Dev</strong> worktree list clean.</li>
-    <li><strong class="text-ink">Save live processes into 1-click projects:</strong> Select your running servers in Porthole Console, right-click, and choose <strong class="text-ink">Create Project from Selection…</strong> (or <strong class="text-ink">Add to Project</strong>). Porthole prefills each launch command, working directory, and port, lets you import or export <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">mprocs.yaml</code>, and gives you <strong class="text-ink">Start All</strong> / <strong class="text-ink">Stop All</strong> controls right in the menu bar.</li>
+    <li><strong class="text-ink">Save live processes into 1-click projects:</strong> Select your running servers in Devsport Console, right-click, and choose <strong class="text-ink">Create Project from Selection…</strong> (or <strong class="text-ink">Add to Project</strong>). Devsport prefills each launch command, working directory, and port, lets you import or export <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">mprocs.yaml</code>, and gives you <strong class="text-ink">Start All</strong> / <strong class="text-ink">Stop All</strong> controls right in the menu bar.</li>
   </ul>
 </GuideLayout>

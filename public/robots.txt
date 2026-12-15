@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://porthole.app/sitemap.xml
+Sitemap: https://devsport.app/sitemap.xml

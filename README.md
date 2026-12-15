@@ -1,6 +1,6 @@
-# Porthole Website
+# Devsport Website
 
-Marketing website and developer guides for **Porthole** — a native macOS menu bar utility and live log console for localhost.
+Marketing website and developer guides for **Devsport** — a native macOS menu bar utility and live log console for localhost.
 
 Built with **Astro 5** and **Tailwind CSS v4**.
 

@@ -39,12 +39,12 @@ const workflows = [
 ];
 
 const comparisons = [
-  { feature: 'Resolve port → repo, branch & Git worktree', lsof: false, basic: 'Partial', porthole: true },
-  { feature: 'Dedicated auto-detected DB tab (25+ engines)', lsof: false, basic: false, porthole: true },
-  { feature: 'Save running processes → Start All in 1 click', lsof: false, basic: false, porthole: true },
-  { feature: 'Built-in live log console (App, Docker, File, Unified)', lsof: false, basic: false, porthole: true },
-  { feature: 'Inline JSON/SQL inspection + foldable Notes editor', lsof: false, basic: false, porthole: true },
-  { feature: 'Copy for AI & direct handoff to Claude/Codex/Gemini', lsof: false, basic: false, porthole: true },
+  { feature: 'Resolve port → repo, branch & Git worktree', lsof: false, basic: 'Partial', devsport: true },
+  { feature: 'Dedicated auto-detected DB tab (25+ engines)', lsof: false, basic: false, devsport: true },
+  { feature: 'Save running processes → Start All in 1 click', lsof: false, basic: false, devsport: true },
+  { feature: 'Built-in live log console (App, Docker, File, Unified)', lsof: false, basic: false, devsport: true },
+  { feature: 'Inline JSON/SQL inspection + foldable Notes editor', lsof: false, basic: false, devsport: true },
+  { feature: 'Copy for AI & direct handoff to Claude/Codex/Gemini', lsof: false, basic: false, devsport: true },
 ];
 ---
 
@@ -85,11 +85,11 @@ const comparisons = [
       ))}
     </div>
 
-    <!-- Compact Comparison Table: Why Porthole goes beyond basic port utilities -->
+    <!-- Compact Comparison Table: Why Devsport goes beyond basic port utilities -->
     <div class="mt-14 overflow-hidden rounded-2xl border border-slate-200 bg-surface shadow-xs">
       <div class="border-b border-slate-200 px-5 py-4 sm:px-6 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-sm sm:text-base font-bold text-ink">How Porthole compares</h3>
+          <h3 class="text-sm sm:text-base font-bold text-ink">How Devsport compares</h3>
           <p class="text-xs text-muted mt-0.5">Why developers switch from manual lsof commands and kill-only port monitors.</p>
         </div>
         <span class="font-mono text-[11px] font-semibold text-live">Free &amp; Open Source</span>
@@ -102,7 +102,7 @@ const comparisons = [
               <th class="py-3 px-5 sm:px-6 font-medium">Capability</th>
               <th class="py-3 px-4 text-center font-medium">lsof / Terminal</th>
               <th class="py-3 px-4 text-center font-medium">Basic Port Monitors</th>
-              <th class="py-3 px-5 sm:px-6 text-center font-semibold text-live">Porthole</th>
+              <th class="py-3 px-5 sm:px-6 text-center font-semibold text-live">Devsport</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200/70">
