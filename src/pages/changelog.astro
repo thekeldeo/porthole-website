@@ -6,9 +6,19 @@ import { siteConfig } from '../data/site';
 
 const releases = [
   {
-    version: 'v0.3.0',
+    version: 'v0.3.1',
     date: 'December 16, 2026',
     tag: 'Latest',
+    highlights: [
+      'Changed standard Quit (Cmd+Q, App menu Quit, and Dock Quit) to close only the desktop app—closing Console and Settings windows and hiding Devsport from the Dock and Cmd+Tab—while keeping the menu bar companion and supervised processes running in the background.',
+      'Added full-app quit via right-clicking the menu bar icon → Quit Devsport, pressing Cmd+Shift+Q, or clicking Quit in the menu bar popover.',
+      'Added a native right-click context menu on the menu bar icon (Open Devsport Console, Settings…, Quit Devsport) while keeping left-click to toggle the popover.',
+    ],
+  },
+  {
+    version: 'v0.3.0',
+    date: 'December 16, 2026',
+    tag: 'AI Agents Tab & Process History',
     highlights: [
       'Added a dedicated AI Agents (AI) tab across both the menu bar popover and Devsport Console to separate AI coding agents, MCP servers, and local LLM runtimes (such as Ollama) from general dev and background ports.',
       'Re-enabled process history recording by default while keeping the menu bar popover focused strictly on active ports and active Docker Compose stacks.',

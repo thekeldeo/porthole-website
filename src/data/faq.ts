@@ -56,13 +56,18 @@ export const faqItems: FaqItem[] = [
       'Devsport requires macOS 14 (Sonoma) or later and is built natively with Swift 6 and SwiftUI. The menu bar utility stays responsive in the background even when the Console window is closed.',
   },
   {
+    question: 'What happens when I press Cmd+Q, and how do I quit Devsport completely?',
+    answer:
+      'Pressing Cmd+Q (or using App menu Quit / Dock Quit) closes only the desktop Console and Settings windows and hides Devsport from the Dock and Cmd+Tab, keeping the menu bar companion and supervised processes running in the background. To quit the entire app, right-click the menu bar icon and choose Quit Devsport, press Cmd+Shift+Q, or click Quit in the menu bar popover.',
+  },
+  {
     question: 'How do I open Devsport if macOS Gatekeeper warns on first launch?',
     answer:
-      'Early open-source releases (v0.3.0) are ad-hoc signed while Apple Developer ID notarization is being finalized. Install via Homebrew with brew install --cask thekeldeo/tap/devsport or drag Devsport.app from the DMG into /Applications. If macOS Gatekeeper warns on first launch, run xattr -dr com.apple.quarantine /Applications/Devsport.app once in Terminal or click Open Anyway in System Settings → Privacy & Security. You can also build directly from source with ./scripts/bundle-app.sh release.',
+      'Early open-source releases (v0.3.1) are ad-hoc signed while Apple Developer ID notarization is being finalized. Install via Homebrew with brew install --cask thekeldeo/tap/devsport or drag Devsport.app from the DMG into /Applications. If macOS Gatekeeper warns on first launch, run xattr -dr com.apple.quarantine /Applications/Devsport.app once in Terminal or click Open Anyway in System Settings → Privacy & Security. You can also build directly from source with ./scripts/bundle-app.sh release.',
   },
   {
     question: 'How do I uninstall Devsport?',
     answer:
-      'If you installed Devsport via Homebrew, run brew uninstall --zap devsport. Otherwise quit Devsport from the menu bar and drag Devsport.app from /Applications to the Trash.',
+      'If you installed Devsport via Homebrew, run brew uninstall --zap devsport. Otherwise right-click the menu bar icon and choose Quit Devsport (or press Cmd+Shift+Q), then drag Devsport.app from /Applications to the Trash.',
   },
 ];

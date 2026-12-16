@@ -1,7 +1,7 @@
 export const siteConfig = {
   name: 'Devsport',
   siteUrl: 'https://devsport.app',
-  version: 'v0.3.0',
+  version: 'v0.3.1',
   releaseDate: 'December 16, 2026',
   macosRequirement: 'macOS 14+',
   appSize: '4.5 MB',
