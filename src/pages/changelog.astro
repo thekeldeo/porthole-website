@@ -6,16 +6,54 @@ import { siteConfig } from '../data/site';
 
 const releases = [
   {
-    version: siteConfig.version,
-    date: siteConfig.releaseDate,
+    version: 'v0.3.0',
+    date: 'December 16, 2026',
+    tag: 'Latest',
+    highlights: [
+      'Added a dedicated AI Agents (AI) tab across both the menu bar popover and Devsport Console to separate AI coding agents, MCP servers, and local LLM runtimes (such as Ollama) from general dev and background ports.',
+      'Re-enabled process history recording by default while keeping the menu bar popover focused strictly on active ports and active Docker Compose stacks.',
+      'Moved stopped port history and offline Docker Compose stacks into a collapsed-by-default Offline section inside the Console sidebar that auto-expands when searching.',
+    ],
+  },
+  {
+    version: 'v0.2.0',
+    date: 'December 15, 2026',
+    tag: 'Devsport Rebrand & Project Imports',
+    highlights: [
+      'Rebranded the macOS app from Porthole to Devsport with a custom squircle app icon and monochrome menu bar template glyph.',
+      'Added interactive package.json script import with automatic npm, pnpm, yarn, and bun detection so you can turn repo scripts into a Saved Project in seconds.',
+      'Added Devsport Project JSON import and one-click Export JSON… alongside mprocs.yaml import support.',
+      'Improved supervised Node and npm log capture to stream both stdout and stderr cleanly.',
+      'Improved multi-line log text selection, added quit confirmation when supervised processes are running, and enhanced Notes Copy for AI export.',
+    ],
+  },
+  {
+    version: 'v0.1.2',
+    date: 'December 15, 2026',
+    tag: 'Performance & Homebrew',
+    highlights: [
+      'Optimized Console target opening and first-log rendering latency with automated benchmark regression checks.',
+      'Updated Homebrew cask installation syntax and removed deprecated --no-quarantine guidance.',
+    ],
+  },
+  {
+    version: 'v0.1.1',
+    date: 'December 14, 2026',
+    tag: 'Release Pipeline',
+    highlights: [
+      'Hardened GitHub Actions release and signing workflow for DMG and Homebrew cask publishing.',
+    ],
+  },
+  {
+    version: 'v0.1.0',
+    date: 'December 14, 2026',
     tag: 'Initial Release',
     highlights: [
-      'Rebranded to Devsport with custom macOS squircle icon and monochrome menu bar template glyph.',
-      'Menu bar popover with Dev, Databases, Docker, and Other tabs grouped by repository and Git worktree.',
-      'Native Devsport Console window with 60fps live log streaming from supervised processes, Docker containers, readable log files, and macOS Unified Logging.',
+      'Menu bar popover with Dev, DB (25+ local and Docker database engines), Docker, and Other tabs grouped by repository and Git worktree.',
+      'Native Swift 6 Console window with live log streaming from supervised processes, Docker containers, readable log files, and macOS Unified Logging.',
       'Standalone autosaved Notes editor with local syntax highlighting and code folding for JSON, SQL, Prisma, Mongoose, Sequelize, TypeORM, and stack traces.',
       'Copy for AI log export and direct handoff to Claude Code, Codex, Gemini CLI, and OpenCode.',
-      'Create Project from Selection… workflow and mprocs.yaml import/export.',
+      'Create Project from Selection… workflow and mprocs.yaml import support.',
     ],
   },
 ];
@@ -38,13 +76,27 @@ const releases = [
         Release notes by version for Devsport on {siteConfig.macosRequirement}.
       </p>
 
-      <div class="mt-12 space-y-10">
-        {releases.map((rel) => (
+      <div class="mt-12 space-y-8">
+        {releases.map((rel, idx) => (
           <article class="rounded-2xl border border-slate-200 bg-surface p-6 sm:p-8 shadow-xs">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
               <div class="flex items-center gap-3">
-                <span class="font-mono text-lg font-bold text-ink">{rel.version}</span>
-                <span class="rounded-full bg-live/10 border border-live/25 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-live">
+                <a
+                  href={`${siteConfig.releasesUrl}/tag/${rel.version}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-lg font-bold text-ink hover:text-focus transition-colors"
+                >
+                  {rel.version}
+                </a>
+                <span
+                  class:list={[
+                    'rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold',
+                    idx === 0
+                      ? 'bg-live/10 border-live/25 text-live'
+                      : 'bg-surface-subtle border-slate-200 text-muted',
+                  ]}
+                >
                   {rel.tag}
                 </span>
               </div>

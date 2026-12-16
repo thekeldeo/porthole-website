@@ -64,7 +64,7 @@ const {
     <div class="flex flex-col items-start gap-1.5">
       <HomebrewInstallPill align="start" />
       <p class="text-[11px] text-muted">
-        Pre-notarization ad-hoc build: <code class="font-mono text-ink">--no-quarantine</code> avoids the Gatekeeper prompt; for DMG installs use <strong class="font-medium text-ink">System Settings → Open Anyway</strong>.
+        Pre-notarization ad-hoc build: if macOS Gatekeeper warns on first launch, run <code class="font-mono text-ink">xattr -dr com.apple.quarantine /Applications/Devsport.app</code> or click <strong class="font-medium text-ink">Open Anyway</strong> in System Settings.
       </p>
     </div>
   </div>

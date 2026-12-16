@@ -99,13 +99,13 @@ git worktree prune`}
 
   <h2 class="pt-3 text-xl font-bold text-ink">4. How Devsport closes the loop for AI-native workflows</h2>
   <p>
-    <strong class="text-ink">Devsport</strong> was built specifically for multi-worktree, AI-assisted macOS workflows—running in 4.3 MB natively in Swift 6 with zero Electron overhead or telemetry:
+    <strong class="text-ink">Devsport</strong> was built specifically for multi-worktree, AI-assisted macOS workflows—running in 4.5 MB natively in Swift 6 with zero Electron overhead or telemetry:
   </p>
   <ul class="list-disc pl-5 space-y-2">
     <li><strong class="text-ink">Worktree-grouped port radar:</strong> Every listening server in your menu bar and Console sidebar is automatically grouped by repository and Git worktree (<code class="font-mono text-ink">acme-web · agent/auth :5174</code> vs. <code class="font-mono text-ink">acme-web · agent/billing :5175</code>).</li>
     <li><strong class="text-ink">Dedicated DB tab:</strong> Postgres, Redis, MongoDB, Qdrant, and 25+ local or Docker/OrbStack databases are grouped automatically in the <strong class="text-ink">DB</strong> tab so you can inspect data infrastructure without cluttering your worktree servers.</li>
     <li><strong class="text-ink">Sort by RAM &amp; CPU:</strong> Spot forgotten agent-spawned processes consuming memory in <strong class="text-ink">Devsport Console</strong> and shut them down in one click.</li>
-    <li><strong class="text-ink">Save repeatable stacks with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">mprocs.yaml</code>:</strong> When a feature worktree needs a frontend, API, and background worker running together for manual testing or agent verification, select those live processes and choose <strong class="text-ink">Create Project from Selection…</strong> so you can start or stop the entire worktree stack together.</li>
+    <li><strong class="text-ink">Save repeatable stacks with <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">package.json</code>, JSON, or <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">mprocs.yaml</code>:</strong> When a feature worktree needs a frontend, API, and background worker running together for manual testing or agent verification, import your <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">package.json</code> scripts or select live processes and choose <strong class="text-ink">Create Project from Selection…</strong> so you can start or stop the entire worktree stack together.</li>
     <li><strong class="text-ink">1-click Copy for AI:</strong> Inspect formatted JSON, SQL, Prisma, and stack traces inline, drop clues into Notes (<code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">Cmd+Shift+N</code>), and click <strong class="text-ink">Copy for AI</strong> or launch straight into <strong class="text-ink">Claude Code</strong>, <strong class="text-ink">Codex</strong>, <strong class="text-ink">Gemini CLI</strong>, or <strong class="text-ink">OpenCode</strong>.</li>
   </ul>
   <p>

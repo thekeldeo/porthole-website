@@ -85,8 +85,8 @@ export const featureTabs: FeatureTab[] = [
       'Working on a project with multiple services shouldn’t mean opening five terminal tabs and starting each one by hand every morning. Select your running processes in Devsport Console, save them as a project with commands, folders, and ports prefilled, and launch or stop the entire stack together in one click.',
     highlights: [
       'Save running processes into a reusable project with prefilled commands, folders, and ports',
-      'Start All or Stop All from the menu bar Dev tab, or restart individual services',
-      'Import and export mprocs.yaml configs and control Docker Compose stacks together',
+      'Import package.json scripts (npm, pnpm, yarn, bun), Devsport JSON, or mprocs.yaml—and export as JSON',
+      'Start All or Stop All from the menu bar Dev tab, and control Docker Compose stacks together',
     ],
     guideHref: '/guides/git-worktree-local-servers/',
     guideLabel: 'Guide: Managing stacks across Git worktrees',

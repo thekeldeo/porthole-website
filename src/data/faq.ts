@@ -14,7 +14,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'How do I capture logs from a server already running in another terminal?',
     answer:
-      'Select the process in Devsport Console and choose Relaunch Supervised. Devsport restarts the process under its supervisor so it can stream live stdout directly into the console and menu bar log drawer. For Node or npm scripts where you also want stderr in the same stream, append 2>&1 to the saved launch command.',
+      'Select the process in Devsport Console and choose Relaunch Supervised. Devsport restarts the process under its supervisor so it can stream live stdout and stderr directly into the console and menu bar log drawer.',
   },
   {
     question: 'Which databases does the Databases (DB) tab recognize automatically?',
@@ -41,9 +41,9 @@ export const faqItems: FaqItem[] = [
       'Select one or multiple live processes in the Devsport Console sidebar, right-click, and choose Create Project from Selection… (or Add to Project). Devsport prefills each launch command, working directory, and port for you. Once saved, the project appears in both Devsport Console and the menu bar Dev tab, where you can start or stop the entire project together—or control individual processes—in one click.',
   },
   {
-    question: 'Can I import my existing mprocs.yaml project setup?',
+    question: 'Which project import and export formats does Devsport support?',
     answer:
-      'Yes. Devsport supports importing and exporting saved project configurations as mprocs.yaml, so you can share local dev stacks with teammates or migrate existing multi-process setups in seconds.',
+      'Devsport imports projects from package.json (interactive script picker with automatic npm, pnpm, yarn, and bun detection), Devsport Project JSON, and mprocs.yaml—and lets you export any saved project as JSON to share local dev stacks with teammates.',
   },
   {
     question: 'Does Devsport collect telemetry or send my logs to any server?',
@@ -58,7 +58,7 @@ export const faqItems: FaqItem[] = [
   {
     question: 'How do I open Devsport if macOS Gatekeeper warns on first launch?',
     answer:
-      'Early open-source releases (v0.1.0) are ad-hoc signed while Apple Developer ID notarization is being finalized. Install via Homebrew with brew install --cask --no-quarantine thekeldeo/tap/devsport to skip quarantine automatically, or after dragging Devsport.app from the DMG into /Applications, open System Settings → Privacy & Security and click Open Anyway (or run xattr -dr com.apple.quarantine /Applications/Devsport.app once in Terminal). You can also build directly from source with ./scripts/bundle-app.sh release.',
+      'Early open-source releases (v0.3.0) are ad-hoc signed while Apple Developer ID notarization is being finalized. Install via Homebrew with brew install --cask thekeldeo/tap/devsport or drag Devsport.app from the DMG into /Applications. If macOS Gatekeeper warns on first launch, run xattr -dr com.apple.quarantine /Applications/Devsport.app once in Terminal or click Open Anyway in System Settings → Privacy & Security. You can also build directly from source with ./scripts/bundle-app.sh release.',
   },
   {
     question: 'How do I uninstall Devsport?',

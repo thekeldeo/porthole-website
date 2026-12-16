@@ -76,8 +76,8 @@ const {
       </p>
 
       <!-- Transparent Pre-Notarization Install Note -->
-      <p class="max-w-[540px] text-[11px] leading-relaxed text-muted/90">
-        Pre-notarization release: Homebrew skips Gatekeeper quarantine automatically. Using the DMG? Drag to <code class="font-mono text-ink">/Applications</code> and click <strong class="font-medium text-ink">Open Anyway</strong> in System Settings (<a href="/#faq" class="underline decoration-slate-300 underline-offset-2 hover:text-ink transition-colors">details</a>) or <a href={`${siteConfig.githubUrl}#build-test-and-run`} target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-ink transition-colors">build from source</a>.
+      <p class="max-w-[560px] text-[11px] leading-relaxed text-muted/90">
+        Pre-notarization release: if macOS Gatekeeper warns on first launch, run <code class="font-mono text-ink">xattr -dr com.apple.quarantine /Applications/Devsport.app</code> or click <strong class="font-medium text-ink">Open Anyway</strong> in System Settings (<a href="/#faq" class="underline decoration-slate-300 underline-offset-2 hover:text-ink transition-colors">details</a>) or <a href={`${siteConfig.githubUrl}#build-test-and-run`} target="_blank" rel="noopener noreferrer" class="underline decoration-slate-300 underline-offset-2 hover:text-ink transition-colors">build from source</a>.
       </p>
     </div>
   </div>
