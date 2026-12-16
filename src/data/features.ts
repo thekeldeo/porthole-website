@@ -18,7 +18,7 @@ export const featureTabs: FeatureTab[] = [
     subtitle: 'See every Mac port, resolve collisions, and spot forgotten processes.',
     badge: 'MENU BAR POPOVER',
     description:
-      'Started a dev server or database in another terminal—or had an AI agent spin one up in the background—and hit “port already in use”? See every listening port on your Mac across Dev, Databases, Docker, and Other tabs, resolved to its runner, repo, and Git worktree so you can jump to it or stop it in one click.',
+      'Started a dev server or database in another terminal—or had an AI agent spin one up in the background—and hit “port already in use”? See every listening port on your Mac across Dev, DB, AI, Docker, and Other tabs, resolved to its runner, repo, and Git worktree with live RAM/CPU so you can jump to it or stop it in one click.',
     highlights: [
       'Instantly see what owns a blocked port across terminals, worktrees, and AI agent sessions',
       'Spot every open port on your Mac so forgotten processes never linger in the background',

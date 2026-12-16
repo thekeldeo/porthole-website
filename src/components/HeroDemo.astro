@@ -13,6 +13,41 @@ const mp4Exists = fs.existsSync(path.join(mediaDir, mp4File));
 const webmExists = fs.existsSync(path.join(mediaDir, webmFile));
 const posterExists = fs.existsSync(path.join(mediaDir, posterFile));
 const hasVideoMedia = mp4Exists || webmExists;
+
+const slides = [
+  {
+    id: 'console',
+    label: 'Unified Logs & Saved Stacks',
+    caption: 'Saved Projects (3/3), live RAM/CPU, Relaunch Supervised, and inline {JSON} / SQL logs in one window.',
+    src: '/images/shot-console-live-logs.png',
+    alt: 'Devsport Console showing acme-stack saved project in the sidebar and live API logs with JSON, SQL, and error stack traces',
+    isPopover: false,
+  },
+  {
+    id: 'menubar',
+    label: 'Menu Bar Port Radar',
+    caption: 'See every listening port (:5173, :5174, :8080) with RAM/CPU and one-click Logs, Restart, or Stop—no lsof needed.',
+    src: '/images/shot-menubar-worktrees.png',
+    alt: 'Devsport macOS menu bar popover showing Dev tab with active ports, CPU and RAM usage, and one-click Stop controls',
+    isPopover: true,
+  },
+  {
+    id: 'databases',
+    label: 'Local + Docker DBs & AI',
+    caption: 'Dedicated Dev, DB, AI, Docker, and Other tabs auto-detect Homebrew and Docker databases side by side.',
+    src: '/images/shot-databases-tab.png',
+    alt: 'Devsport menu bar DB tab showing local Postgres, Redis, ClickHouse, MongoDB alongside Docker Compose Postgres, Qdrant, and Redis',
+    isPopover: true,
+  },
+  {
+    id: 'notes',
+    label: 'Notes & Copy for AI',
+    caption: 'Syntax-highlighted JSON, SQL, Prisma, and stack traces with one-click Copy for AI to Claude Code, Codex, or Gemini CLI.',
+    src: '/images/shot-notes-ai-export.png',
+    alt: 'Devsport Notes editor with syntax-highlighted JSON, SQL, Prisma query, stack trace, and Copy for AI button',
+    isPopover: false,
+  },
+];
 ---
 
 {hasVideoMedia ? (
@@ -32,343 +67,108 @@ const hasVideoMedia = mp4Exists || webmExists;
     </video>
   </div>
 ) : (
-  <!-- Interactive Ambient Product Demo (auto-replaced when public/media/demo-v0.1.0.mp4 is added) -->
   <div
     id="hero-demo-container"
-    class="wallpaper-frame relative overflow-hidden rounded-[22px] border border-slate-200/90 p-3 sm:p-6 shadow-[0_24px_64px_rgba(15,23,42,0.1)]"
+    class="relative overflow-hidden rounded-[22px] border border-slate-200/90 bg-gradient-to-b from-slate-100/90 to-slate-200/50 p-2.5 sm:p-4 shadow-[0_24px_64px_rgba(15,23,42,0.12)]"
   >
-    <!-- Simulated macOS Menu Bar -->
-    <div class="mb-3 sm:mb-4 flex items-center justify-between rounded-xl border border-slate-200/80 bg-white/80 px-3.5 py-1.5 text-[11px] text-ink backdrop-blur-md shadow-2xs">
-      <div class="flex items-center gap-4">
-        <span class="font-semibold text-ink"></span>
-        <span class="font-semibold text-ink">Devsport</span>
-        <span class="hidden sm:inline text-muted">File</span>
-        <span class="hidden sm:inline text-muted">View</span>
-        <span class="hidden sm:inline text-muted">Console</span>
-      </div>
-      <div class="flex items-center gap-3 font-mono tabular">
-        <span class="inline-flex items-center gap-1.5 rounded-md bg-slate-900/[0.06] px-2 py-0.5 text-ink">
-          <span class="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full border-[1.5px] border-ink/80">
-            <span class="flex flex-col gap-[1.5px]">
-              <span class="h-[2.5px] w-[2.5px] rounded-full bg-live"></span>
-              <span class="h-[2.5px] w-[2.5px] rounded-full bg-live"></span>
-            </span>
-          </span>
-          <span class="text-[11px] font-semibold">4</span>
-        </span>
-        <span class="hidden sm:inline text-muted">Mon 09:41</span>
-      </div>
+    <!-- Real Retina App Screenshot Stage -->
+    <div class="relative overflow-hidden rounded-2xl border border-slate-800/80 bg-[#0F141C] shadow-[0_20px_50px_rgba(15,23,42,0.28)] aspect-[16/10]">
+      {slides.map((slide, idx) => (
+        <div
+          data-hero-slide={slide.id}
+          class:list={[
+            'absolute inset-0 flex items-center justify-center transition-opacity duration-300',
+            idx === 0 ? 'opacity-100 z-10' : 'opacity-0 pointer-events-none z-0',
+            slide.isPopover ? 'bg-[#0F141C] p-3 sm:p-5' : 'bg-[#1C1E22]',
+          ]}
+        >
+          <img
+            src={slide.src}
+            alt={slide.alt}
+            loading={idx === 0 ? 'eager' : 'lazy'}
+            decoding="async"
+            class:list={[
+              'block',
+              slide.isPopover
+                ? 'h-full w-auto max-w-full rounded-xl object-contain shadow-2xl ring-1 ring-white/10'
+                : 'h-full w-full object-cover object-top',
+            ]}
+          />
+        </div>
+      ))}
     </div>
 
-    <!-- Main macOS Devsport Console Window -->
-    <div class="grid grid-cols-1 lg:grid-cols-[260px_1fr] overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
-      <!-- Sidebar -->
-      <aside class="border-b lg:border-b-0 lg:border-r border-slate-200 bg-slate-50/90 p-3.5 text-left">
-        <div class="mb-3 flex items-center justify-between">
-          <div class="flex items-center gap-1.5">
-            <span class="h-2.5 w-2.5 rounded-full bg-[#FF5F57] ring-1 ring-black/10"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-[#FEBC2E] ring-1 ring-black/10"></span>
-            <span class="h-2.5 w-2.5 rounded-full bg-[#28C840] ring-1 ring-black/10"></span>
-          </div>
-          <span class="font-mono text-[10px] uppercase tracking-[0.08em] text-muted">Devsport Console</span>
-        </div>
-
-        <div class="mb-3 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 font-mono text-[11px] text-slate-400">
-          Filter port, worktree, PID…
-        </div>
-
-        <div class="space-y-3 text-xs">
-          <div>
-            <div class="mb-1.5 flex items-center justify-between px-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
-              <span>acme-web · main</span>
-              <span class="text-live font-semibold">2 live</span>
-            </div>
-            <button
-              type="button"
-              data-demo-scene="console"
-              data-sidebar-id="api"
-              data-process-name="acme-api"
-              data-process-port=":8080"
-              data-process-badge="Supervised"
-              aria-pressed="true"
-              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg bg-focus/10 border border-focus/30 px-2.5 py-2 text-left transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="h-2 w-2 shrink-0 rounded-full bg-live"></span>
-                <div class="truncate">
-                  <div class="font-semibold text-ink truncate">acme-api</div>
-                  <div class="font-mono text-[10px] text-muted">node · 1.4% CPU</div>
-                </div>
-              </div>
-              <span class="font-mono text-[11px] font-semibold text-live tabular">:8080</span>
-            </button>
-
-            <button
-              type="button"
-              data-demo-scene="notes"
-              data-sidebar-id="vite-main"
-              data-process-name="vite dev (main)"
-              data-process-port=":5173"
-              data-process-badge="Notes"
-              aria-pressed="false"
-              class="demo-sidebar-item mt-1 flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-2 text-left hover:bg-slate-200/60 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="h-2 w-2 shrink-0 rounded-full bg-live"></span>
-                <div class="truncate">
-                  <div class="font-medium text-ink-secondary truncate">vite dev</div>
-                  <div class="font-mono text-[10px] text-muted">main · 64 MB</div>
-                </div>
-              </div>
-              <span class="font-mono text-[11px] text-muted tabular">:5173</span>
-            </button>
-          </div>
-
-          <div>
-            <div class="mb-1.5 flex items-center justify-between px-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
-              <span>acme-web · feat/billing</span>
-              <span class="text-focus font-semibold">worktree</span>
-            </div>
-            <button
-              type="button"
-              data-demo-scene="notes"
-              data-sidebar-id="vite-billing"
-              data-process-name="vite dev (feat/billing)"
-              data-process-port=":5174"
-              data-process-badge="Worktree"
-              aria-pressed="false"
-              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-2 text-left hover:bg-slate-200/60 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-2 min-w-0">
-                <span class="h-2 w-2 shrink-0 rounded-full bg-live"></span>
-                <div class="truncate">
-                  <div class="font-medium text-ink-secondary truncate">vite dev</div>
-                  <div class="font-mono text-[10px] text-muted">feat/billing · 58 MB</div>
-                </div>
-              </div>
-              <span class="font-mono text-[11px] text-muted tabular">:5174</span>
-            </button>
-          </div>
-
-          <div class="hidden sm:block">
-            <div class="mb-1.5 flex items-center justify-between px-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
-              <span>Docker Compose</span>
-              <span>2/2 up</span>
-            </div>
-            <button
-              type="button"
-              data-demo-scene="saved"
-              data-sidebar-id="postgres"
-              data-process-name="postgres-16"
-              data-process-port=":5432"
-              data-process-badge="Docker"
-              aria-pressed="false"
-              class="demo-sidebar-item flex w-full items-center justify-between rounded-lg border border-transparent px-2.5 py-1.5 text-left hover:bg-slate-200/60 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-2">
-                <span class="h-2 w-2 rounded-full bg-live"></span>
-                <span class="text-ink-secondary font-medium">postgres-16</span>
-              </div>
-              <span class="font-mono text-[11px] text-muted tabular">:5432</span>
-            </button>
-          </div>
-        </div>
-      </aside>
-
-      <!-- Main Detail Pane -->
-      <div class="flex flex-col bg-white text-left min-h-[340px] sm:min-h-[390px]">
-        <!-- Toolbar -->
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50/70 px-4 py-2.5">
-          <div class="flex items-center gap-2">
-            <span id="demo-header-name" class="font-semibold text-xs sm:text-sm text-ink">acme-api</span>
-            <span id="demo-header-port" class="rounded-md bg-live/10 border border-live/20 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-live tabular">:8080</span>
-            <span id="demo-header-badge" class="hidden sm:inline rounded-md bg-slate-200/70 px-1.5 py-0.5 font-mono text-[10px] text-muted">Supervised</span>
-          </div>
-
-          <div class="flex items-center gap-1 text-[11px]">
-            <button type="button" data-demo-tab="console" class="demo-tab-btn rounded-md bg-white border border-slate-200 shadow-2xs px-2.5 py-1 font-semibold text-ink cursor-pointer">Logs</button>
-            <button type="button" data-demo-tab="notes" class="demo-tab-btn rounded-md border border-transparent px-2.5 py-1 font-medium text-muted hover:text-ink cursor-pointer">Notes</button>
-            <button type="button" data-demo-tab="saved" class="demo-tab-btn rounded-md border border-transparent px-2.5 py-1 font-medium text-muted hover:text-ink cursor-pointer">Project</button>
-            <span class="hidden sm:inline-flex items-center gap-1 ml-1 rounded-md border border-live/30 bg-live/10 px-2.5 py-1 font-semibold text-live">
-              Copy for AI
-            </span>
-          </div>
-        </div>
-
-        <!-- Scene 1: Live Logs -->
-        <div data-demo-panel="console" class="flex-1 p-4 font-mono text-[11px] sm:text-xs leading-relaxed space-y-2 overflow-hidden">
-          <div class="flex items-start gap-2.5 text-muted">
-            <span class="shrink-0 text-slate-400 tabular">09:41:02.114</span>
-            <span class="shrink-0 rounded bg-focus/10 px-1.5 text-[10px] font-semibold text-focus">INFO</span>
-            <span class="text-ink">GET <span class="text-focus font-medium">/api/v1/projects</span> <span class="text-live font-semibold">200</span> 11ms request_id=req_01J9A4</span>
-          </div>
-          <div class="flex items-start gap-2.5 text-muted">
-            <span class="shrink-0 text-slate-400 tabular">09:41:03.402</span>
-            <span class="shrink-0 rounded bg-slate-200/80 px-1.5 text-[10px] font-semibold text-ink-secondary">SQL</span>
-            <span class="text-ink">
-              <span class="text-focus font-semibold">SELECT</span> id, name, port <span class="text-focus font-semibold">FROM</span> projects <span class="text-focus font-semibold">WHERE</span> org_id = <span class="text-live font-semibold">$1</span>;
-            </span>
-          </div>
-          <div class="rounded-lg border border-slate-200 bg-slate-50 p-2.5">
-            <div class="flex items-center justify-between text-[10px] text-muted mb-1">
-              <span>JSON · expanded inline</span>
-              <span class="text-focus font-medium">Cmd+Shift+N → Notes</span>
-            </div>
-            <pre class="text-[11px] text-ink overflow-x-auto">{`{ "event": "session.refresh", "user": { "id": 42, "plan": "pro" }, "ports": [5173, 5174, 8080] }`}</pre>
-          </div>
-          <div class="flex items-start gap-2.5 rounded-lg border border-red-200 bg-red-50 p-2.5">
-            <span class="shrink-0 text-red-400 tabular">09:41:05.819</span>
-            <span class="shrink-0 rounded bg-red-100 px-1.5 text-[10px] font-semibold text-red-700">ERR</span>
-            <div class="text-red-900">
-              <div class="font-medium">TypeError: Cannot read properties of undefined (reading 'customerId')</div>
-              <div class="text-[10px] text-red-700/80 mt-0.5 pl-3">at resolveBillingAccount (src/billing/accounts.ts:48:19)</div>
-            </div>
-          </div>
-          <div class="flex items-center justify-between pt-2 text-[10px] text-muted border-t border-slate-100">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="h-1.5 w-1.5 rounded-full bg-live live-dot"></span>
-              Streaming live · 5,000 line buffer
-            </span>
-            <span class="hidden sm:inline">Claude Code · Codex · Gemini CLI · OpenCode</span>
-          </div>
-        </div>
-
-        <!-- Scene 2: Notes Editor -->
-        <div data-demo-panel="notes" class="hidden flex-1 p-4 font-mono text-[11px] sm:text-xs leading-relaxed space-y-2.5">
-          <div class="flex items-center justify-between text-[10px] text-muted border-b border-slate-200 pb-2">
-            <span>Autosaved Notes · Local syntax &amp; folding</span>
-            <span class="text-live font-semibold">Copied for Claude Code ✓</span>
-          </div>
-          <div class="grid grid-cols-[24px_1fr] gap-2 text-ink">
-            <span class="text-slate-400 select-none text-right">1</span>
-            <span><span class="text-muted">▾</span> <span class="text-ink">{`{ "data": [{ "id": 1 }, { "id": 2 }] }`}</span></span>
-            <span class="text-slate-400 select-none text-right">2</span>
-            <span><span class="text-focus font-semibold">SELECT</span> * <span class="text-focus font-semibold">FROM</span> users <span class="text-focus font-semibold">WHERE</span> id = <span class="text-live font-semibold">42</span>;</span>
-            <span class="text-slate-400 select-none text-right">3</span>
-            <span>prisma.subscription.<span class="text-live font-semibold">findMany</span>({`{ where: { active: true } }`})</span>
-            <span class="text-slate-400 select-none text-right">4</span>
-            <span class="text-red-700 font-medium">TypeError: invalid customerId</span>
-            <span class="text-slate-400 select-none text-right">5</span>
-            <span class="text-muted pl-4">at resolveBillingAccount (accounts.ts:48:19)</span>
-          </div>
-        </div>
-
-        <!-- Scene 3: Saved Project & Docker -->
-        <div data-demo-panel="saved" class="hidden flex-1 p-4 text-xs space-y-3">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
-            <div>
-              <div class="font-semibold text-ink">Create Project from Selection…</div>
-              <div class="text-[11px] text-muted">Prefilled from running ports · Exportable as mprocs.yaml</div>
-            </div>
-            <span class="rounded-md bg-live px-2.5 py-1 font-semibold text-white text-[11px]">Save Stack</span>
-          </div>
-          <div class="space-y-2 font-mono text-[11px]">
-            <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
-              <div>
-                <div class="text-ink font-semibold">web (main)</div>
-                <div class="text-muted text-[10px]">npm run dev · ~/acme-web</div>
-              </div>
-              <span class="text-live font-semibold tabular">:5173</span>
-            </div>
-            <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
-              <div>
-                <div class="text-ink font-semibold">api</div>
-                <div class="text-muted text-[10px]">node api-server.mjs · ~/acme-web</div>
-              </div>
-              <span class="text-live font-semibold tabular">:8080</span>
-            </div>
-            <div class="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
-              <div>
-                <div class="text-ink font-semibold">docker compose</div>
-                <div class="text-muted text-[10px]">postgres-16, redis-7</div>
-              </div>
-              <span class="text-focus font-semibold tabular">:5432, :6379</span>
-            </div>
-          </div>
-        </div>
+    <!-- Interactive View Switcher & Caption -->
+    <div class="mt-3.5 flex flex-col items-center gap-2.5 px-2 pb-1">
+      <div class="flex flex-wrap items-center justify-center gap-1.5" role="tablist" aria-label="Devsport screenshots">
+        {slides.map((slide, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-hero-pill={slide.id}
+            data-hero-caption={slide.caption}
+            class:list={[
+              'hero-slide-pill rounded-full border px-3 py-1 font-mono text-[11px] transition-all cursor-pointer',
+              idx === 0
+                ? 'border-live/35 bg-live/10 font-semibold text-live shadow-2xs'
+                : 'border-slate-200 bg-white/90 text-muted hover:border-slate-300 hover:text-ink',
+            ]}
+          >
+            {slide.label}
+          </button>
+        ))}
       </div>
-    </div>
-
-    <!-- Subtle Scene Switcher Indicator -->
-    <div class="mt-3.5 flex items-center justify-center gap-2 text-[11px] font-mono text-muted">
-      <button type="button" data-demo-pill="console" class="demo-pill rounded-full border border-live/30 bg-live/10 px-2.5 py-0.5 font-semibold text-live cursor-pointer">Live Logs</button>
-      <button type="button" data-demo-pill="notes" class="demo-pill rounded-full border border-slate-200 bg-white/80 px-2.5 py-0.5 text-muted hover:text-ink cursor-pointer">Notes &amp; AI</button>
-      <button type="button" data-demo-pill="saved" class="demo-pill rounded-full border border-slate-200 bg-white/80 px-2.5 py-0.5 text-muted hover:text-ink cursor-pointer">Saved Stacks</button>
+      <p id="hero-slide-caption" class="text-center text-xs text-muted max-w-[680px]">
+        {slides[0].caption}
+      </p>
     </div>
   </div>
 )}
 
 <script>
   const container = document.getElementById('hero-demo-container');
-  const panels = document.querySelectorAll<HTMLElement>('[data-demo-panel]');
-  const tabBtns = document.querySelectorAll<HTMLElement>('[data-demo-tab]');
-  const pills = document.querySelectorAll<HTMLElement>('[data-demo-pill]');
-  const sidebarItems = document.querySelectorAll<HTMLButtonElement>('[data-demo-scene]');
-  const headerName = document.getElementById('demo-header-name');
-  const headerPort = document.getElementById('demo-header-port');
-  const headerBadge = document.getElementById('demo-header-badge');
+  const slides = Array.from(document.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+  const pills = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-pill]'));
+  const captionEl = document.getElementById('hero-slide-caption');
 
-  if (panels.length > 0) {
-    const order = ['console', 'notes', 'saved'] as const;
-    const defaultSidebarByScene: Record<string, string> = {
-      console: 'api',
-      notes: 'vite-main',
-      saved: 'postgres',
-    };
+  if (slides.length > 0 && pills.length > 0) {
+    const order = slides.map((s) => s.dataset.heroSlide || '');
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let idx = 0;
+    let currentIndex = 0;
     let timer: ReturnType<typeof setInterval> | null = null;
     let isHovered = false;
 
-    const highlightSidebar = (sidebarId: string) => {
-      sidebarItems.forEach((item) => {
-        const active = item.dataset.sidebarId === sidebarId;
-        item.setAttribute('aria-pressed', active ? 'true' : 'false');
-        item.classList.toggle('bg-focus/10', active);
-        item.classList.toggle('border-focus/30', active);
-        item.classList.toggle('border-transparent', !active);
-        item.classList.toggle('hover:bg-slate-200/60', !active);
+    const showSlide = (id: string) => {
+      const nextIndex = order.indexOf(id);
+      if (nextIndex === -1) return;
+      currentIndex = nextIndex;
 
-        if (active) {
-          if (headerName && item.dataset.processName) headerName.textContent = item.dataset.processName;
-          if (headerPort && item.dataset.processPort) headerPort.textContent = item.dataset.processPort;
-          if (headerBadge && item.dataset.processBadge) headerBadge.textContent = item.dataset.processBadge;
+      slides.forEach((slide) => {
+        const active = slide.dataset.heroSlide === id;
+        slide.classList.toggle('opacity-100', active);
+        slide.classList.toggle('z-10', active);
+        slide.classList.toggle('opacity-0', !active);
+        slide.classList.toggle('pointer-events-none', !active);
+        slide.classList.toggle('z-0', !active);
+      });
+
+      pills.forEach((pill) => {
+        const active = pill.dataset.heroPill === id;
+        pill.setAttribute('aria-selected', active ? 'true' : 'false');
+        pill.classList.toggle('border-live/35', active);
+        pill.classList.toggle('bg-live/10', active);
+        pill.classList.toggle('font-semibold', active);
+        pill.classList.toggle('text-live', active);
+        pill.classList.toggle('shadow-2xs', active);
+        pill.classList.toggle('border-slate-200', !active);
+        pill.classList.toggle('bg-white/90', !active);
+        pill.classList.toggle('text-muted', !active);
+
+        if (active && captionEl && pill.dataset.heroCaption) {
+          captionEl.textContent = pill.dataset.heroCaption;
         }
       });
-    };
-
-    const showScene = (name: string, explicitSidebarId?: string) => {
-      const target = (order as readonly string[]).includes(name) ? name : 'console';
-      idx = order.indexOf(target as (typeof order)[number]);
-
-      panels.forEach((p) => {
-        p.classList.toggle('hidden', p.dataset.demoPanel !== target);
-      });
-
-      tabBtns.forEach((b) => {
-        const active = b.dataset.demoTab === target;
-        b.classList.toggle('bg-white', active);
-        b.classList.toggle('border-slate-200', active);
-        b.classList.toggle('shadow-2xs', active);
-        b.classList.toggle('font-semibold', active);
-        b.classList.toggle('text-ink', active);
-        b.classList.toggle('border-transparent', !active);
-        b.classList.toggle('font-medium', !active);
-        b.classList.toggle('text-muted', !active);
-      });
-
-      pills.forEach((p) => {
-        const active = p.dataset.demoPill === target;
-        p.classList.toggle('border-live/30', active);
-        p.classList.toggle('bg-live/10', active);
-        p.classList.toggle('font-semibold', active);
-        p.classList.toggle('text-live', active);
-        p.classList.toggle('border-slate-200', !active);
-        p.classList.toggle('bg-white/80', !active);
-        p.classList.toggle('text-muted', !active);
-      });
-
-      highlightSidebar(explicitSidebarId || defaultSidebarByScene[target] || 'api');
     };
 
     const stopAuto = () => {
@@ -382,9 +182,9 @@ const hasVideoMedia = mp4Exists || webmExists;
       stopAuto();
       if (prefersReducedMotion || isHovered) return;
       timer = setInterval(() => {
-        idx = (idx + 1) % order.length;
-        showScene(order[idx]);
-      }, 5000);
+        currentIndex = (currentIndex + 1) % order.length;
+        showSlide(order[currentIndex]);
+      }, 6000);
     };
 
     container?.addEventListener('mouseenter', () => {
@@ -397,27 +197,12 @@ const hasVideoMedia = mp4Exists || webmExists;
       startAuto();
     });
 
-    tabBtns.forEach((b) =>
-      b.addEventListener('click', () => {
-        showScene(b.dataset.demoTab || 'console');
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        showSlide(pill.dataset.heroPill || order[0]);
         startAuto();
-      })
-    );
-
-    pills.forEach((p) =>
-      p.addEventListener('click', () => {
-        showScene(p.dataset.demoPill || 'console');
-        startAuto();
-      })
-    );
-
-    sidebarItems.forEach((item) =>
-      item.addEventListener('click', () => {
-        const scene = item.dataset.demoScene || 'console';
-        showScene(scene, item.dataset.sidebarId);
-        startAuto();
-      })
-    );
+      });
+    });
 
     startAuto();
   }

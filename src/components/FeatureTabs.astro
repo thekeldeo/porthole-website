@@ -75,13 +75,27 @@ const tabsWithAssets = featureTabs.map((tab) => {
             <!-- Visual Card -->
             <div class="overflow-hidden rounded-2xl border border-slate-200 bg-surface shadow-[0_14px_38px_rgba(15,23,42,0.08)]">
               {tab.hasRealImage && tab.image ? (
-                <img
-                  src={tab.image}
-                  alt={tab.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  class="block w-full aspect-[16/10] object-cover"
-                />
+                <div
+                  class:list={[
+                    'relative aspect-[16/10] w-full flex items-center justify-center',
+                    tab.id === 'ports-worktrees' || tab.id === 'databases-tab'
+                      ? 'bg-[#0F141C] p-3 sm:p-5'
+                      : 'bg-[#1C1E22]',
+                  ]}
+                >
+                  <img
+                    src={tab.image}
+                    alt={tab.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    class:list={[
+                      'block',
+                      tab.id === 'ports-worktrees' || tab.id === 'databases-tab'
+                        ? 'h-full w-auto max-w-full rounded-xl object-contain shadow-2xl ring-1 ring-white/10'
+                        : 'h-full w-full object-cover object-top',
+                    ]}
+                  />
+                </div>
               ) : (
                 <div class="relative aspect-[16/10] w-full bg-gradient-to-br from-[#F1F7FD] via-[#F8FAFC] to-[#EEF8F2] p-5 sm:p-7 flex flex-col justify-between">
                   <div class="flex items-center justify-between">

@@ -1,88 +1,446 @@
 ---
-const sellingPoints = [
+interface ShotView {
+  id: string;
+  label: string;
+  src: string;
+  alt: string;
+  isPopover?: boolean;
+}
+
+interface ProblemBlock {
+  id: string;
+  number: string;
+  eyebrow: string;
+  badge: string;
+  title: string;
+  beforeTitle: string;
+  beforeCode: string;
+  beforeDesc: string;
+  afterTitle: string;
+  afterDesc: string;
+  bullets: string[];
+  shots: ShotView[];
+  guideHref?: string;
+  guideLabel?: string;
+}
+
+const problems: ProblemBlock[] = [
   {
+    id: 'problem-port-conflict',
     number: '01',
     eyebrow: 'PORT ALREADY IN USE',
-    badge: 'Terminals & AI Agents',
-    title: 'Fix port conflicts from stray terminals and AI agents',
-    pain: 'You spin up dev servers and databases across multiple terminals—or an AI coding agent leaves a background server running—and suddenly hit EADDRINUSE.',
-    solution:
-      'Devsport shows every listening dev server, database, and agent-spawned process in your menu bar so you immediately see what owns the port and stop or restart it in one click.',
+    badge: 'Zero lsof / kill -9',
+    title: 'Kill stray ports in one click—never google lsof again.',
+    beforeTitle: 'The daily friction',
+    beforeCode: 'Error: listen EADDRINUSE :::5173\n$ lsof -nP -iTCP:5173 -sTCP:LISTEN  # wait, what flags?',
+    beforeDesc:
+      'You started a dev server earlier in another terminal, an IDE pane, or an AI coding agent—and forgot about it. Now your port is blocked and you have to google the lsof command and kill the PID manually.',
+    afterTitle: 'How Devsport solves it',
+    afterDesc:
+      'Click the Devsport menu bar icon to see every active port (:5173, :5174, :8080) with its runner, folder, Git worktree, and live memory usage. Hit Stop or Restart in one click.',
+    bullets: [
+      'Instant visibility into what process owns any blocked port on your Mac',
+      'One-click Stop, Restart, or jump straight to its Logs from the menu bar',
+      'Works for servers started in Terminal, iTerm, VS Code, Cursor, or AI agents',
+    ],
+    shots: [
+      {
+        id: 'menubar-dev',
+        label: 'Menu Bar · Dev Tab',
+        src: '/images/shot-menubar-worktrees.png',
+        alt: 'Devsport menu bar popover showing active ports :5173, :5174, and :8080 with CPU, RAM, Logs, Restart, and one-click Stop buttons',
+        isPopover: true,
+      },
+    ],
+    guideHref: '/guides/fix-eaddrinuse-port-3000-mac/',
+    guideLabel: 'Guide: Fix EADDRINUSE on macOS',
   },
   {
+    id: 'problem-multi-service',
     number: '02',
-    eyebrow: 'ALL MAC PORTS · RAM & CPU',
-    badge: 'Live Metrics',
-    title: 'Spot forgotten ports quietly draining your Mac’s RAM & CPU',
-    pain: 'Old servers and containers you forgot to stop yesterday keep running invisibly in the background, chewing through memory and slowing down your Mac.',
-    solution:
-      'Inspect every open port across your Mac in one place, sort processes live by RAM or CPU usage, and shut down forgotten resource hogs before your fans spin up.',
-  },
-  {
-    number: '03',
-    eyebrow: 'MULTI-SERVICE PROJECTS',
+    eyebrow: 'MULTI-SERVICE STARTUP',
     badge: '1-Click Start All',
-    title: 'Start multi-service projects without opening 6 terminal tabs',
-    pain: 'Complex projects need an API, frontend, workers, and databases running together—forcing you to open tabs and manually launch each service every time you work.',
-    solution:
-      'Select your running processes once to save them as a project with commands, folders, and ports prefilled, then launch or stop the entire stack in one click from the menu bar.',
+    title: 'Start your entire multi-service project in one click.',
+    beforeTitle: 'The daily friction',
+    beforeCode: 'Tab 1: cd ~/dev/acme-web && npm run dev\nTab 2: cd ~/dev/acme-api && tsx watch src/server.ts\nTab 3: cd ~/dev/acme-billing && npm run dev -- -p 5174',
+    beforeDesc:
+      'Modern projects run a frontend, API, workers, billing worktree, and Docker Compose together. Manually cd-ing into each folder and starting every service one by one every morning is tedious and error-prone.',
+    afterTitle: 'How Devsport solves it',
+    afterDesc:
+      'Select your running processes once to save them as a project (like acme-stack) with commands, folders, and ports prefilled—or import mprocs.yaml. Launch or stop the entire stack in one click.',
+    bullets: [
+      'Right-click running processes → Create Project from Selection… (zero boilerplate)',
+      'Start All or Stop All from the menu bar or Console sidebar, or restart a single service',
+      'Manage Docker Compose stacks side-by-side and import/export mprocs.yaml configs',
+    ],
+    shots: [
+      {
+        id: 'saved-stack',
+        label: 'Saved Project (3/3)',
+        src: '/images/shot-console-live-logs.png',
+        alt: 'Devsport Console sidebar showing acme-stack saved project with 3 of 3 services running (acme-web :5173, acme-api :8080, acme-web-billing :5174) and one-click stop/start control',
+        isPopover: false,
+      },
+      {
+        id: 'docker-stack',
+        label: 'Docker Compose Stack',
+        src: '/images/shot-saved-projects-docker.png',
+        alt: 'Devsport Console Docker tab showing acme-stack Compose services with live container logs',
+        isPopover: false,
+      },
+    ],
+    guideHref: '/guides/git-worktree-local-servers/',
+    guideLabel: 'Guide: Multi-service & worktree stacks',
   },
   {
+    id: 'problem-unified-logs',
+    number: '03',
+    eyebrow: 'UNIFIED LOGS & ROOT CAUSE',
+    badge: 'No Terminal Hunting',
+    title: 'Debug across every service without switching 6 terminals.',
+    beforeTitle: 'The daily friction',
+    beforeCode: 'Where did that 500 error log? Terminal tab 4?\nVS Code pane? Or Claude Code / Codex background shell?',
+    beforeDesc:
+      'When something breaks across microservices, you waste minutes jumping between terminal tabs, IDE panes, and hidden coding-agent shells—then copy-pasting raw JSON or SQL into a web formatter just to read it.',
+    afterTitle: 'How Devsport solves it',
+    afterDesc:
+      'Stream live logs from every service in one searchable Devsport Console. Even if a server was started inside another terminal or coding agent, click Relaunch Supervised to capture its live stream, inspect inline {JSON} & SQL, and Copy for AI.',
+    bullets: [
+      'One searchable window for supervised processes, Docker containers, log files, and Unified Logging',
+      'Inline {JSON}, SQL, Prisma, and stack trace highlighting—plus autosaved Notes',
+      'One-click Copy for AI or direct handoff to Claude Code, Codex, Gemini CLI, and OpenCode',
+    ],
+    shots: [
+      {
+        id: 'live-logs',
+        label: 'Live Console Logs',
+        src: '/images/shot-console-live-logs.png',
+        alt: 'Devsport Console streaming acme-api live logs with Relaunch Supervised, JSON and SQL tags, and TypeError stack trace',
+        isPopover: false,
+      },
+      {
+        id: 'notes-ai',
+        label: 'Notes & Copy for AI',
+        src: '/images/shot-notes-ai-export.png',
+        alt: 'Devsport Notes editor with syntax-highlighted JSON, SQL, Prisma query, stack trace, and Copy for AI menu',
+        isPopover: false,
+      },
+    ],
+    guideHref: '/guides/ai-agent-log-context/',
+    guideLabel: 'Guide: Hand clean log context to AI agents',
+  },
+  {
+    id: 'problem-ram-cpu',
     number: '04',
-    eyebrow: 'UNIFIED LOGS · JSON & SQL',
-    badge: 'No Tab Hunting',
-    title: 'Find the root cause without switching tabs or using web formatters',
-    pain: 'When an error hits, you have to jump across terminal tabs hunting for the right log, then copy-paste raw output into an external JSON or SQL formatter just to read it.',
-    solution:
-      'Stream live logs from every service in one searchable Console with inline JSON & SQL expansion, local syntax highlighting, autosaved Notes, and one-click Copy for AI.',
+    eyebrow: 'LEFTOVER PORTS · DBs · AI · RAM & CPU',
+    badge: 'Local + Docker + AI',
+    title: 'See every leftover port, local & Docker DB, AI tool, and RAM/CPU hog.',
+    beforeTitle: 'The daily friction',
+    beforeCode: 'Host postgres :5432 + Docker postgres :5433 + qdrant :6333\n+ ollama :11434 + stray node servers → 18 GB RAM gone',
+    beforeDesc:
+      'Databases running both on your host and inside Docker, background AI servers and MCP tools, and forgotten dev ports stay alive silently—eating RAM, CPU, and battery until your Mac slows down.',
+    afterTitle: 'How Devsport solves it',
+    afterDesc:
+      'Dedicated Dev, DB, AI, Docker, and Other tabs auto-classify every listening port on your Mac—showing Homebrew databases right beside Docker containers, with live CPU % and RAM (MB) on every single row.',
+    bullets: [
+      'Auto-detects 25+ databases (Postgres, Redis, MongoDB, ClickHouse, Qdrant…) across Host & Docker',
+      'Dedicated AI tab surfaces local LLMs (Ollama), MCP servers, and agent-spawned processes',
+      'Live CPU % and RAM (MB) on every row + Console sorting to kill resource hogs instantly',
+    ],
+    shots: [
+      {
+        id: 'db-tab',
+        label: 'Menu Bar · DB Tab (Host + Docker)',
+        src: '/images/shot-databases-tab.png',
+        alt: 'Devsport menu bar DB tab showing local Homebrew Postgres, Redis, ClickHouse, MongoDB alongside Docker Compose Postgres, Qdrant, and Redis with live CPU and RAM usage',
+        isPopover: true,
+      },
+    ],
+    guideHref: '/guides/find-process-on-port-mac/',
+    guideLabel: 'Guide: Audit every open port on macOS',
   },
 ];
 ---
 
 <section id="why-devsport" class="border-t border-slate-200/80 py-20 sm:py-28 px-4">
-  <div class="mx-auto max-w-[1040px]">
-    <div class="text-center max-w-[680px] mx-auto mb-12 sm:mb-16">
+  <div class="mx-auto max-w-[1080px]">
+    <!-- Section Header -->
+    <div class="text-center max-w-[700px] mx-auto mb-16 sm:mb-20">
       <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.1em] text-live">
-        Why developers use Devsport
+        Built for real local dev pain
       </p>
       <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-ink">
-        Four everyday localhost headaches, solved in one native app.
+        Four everyday localhost headaches, solved visually.
       </h2>
       <p class="mt-3 text-[15px] text-muted">
-        Built for the real friction of running local servers, databases, Docker containers, and AI coding agents on macOS.
+        See exactly how Devsport replaces manual <code class="font-mono text-ink bg-surface-subtle px-1.5 py-0.5 rounded">lsof</code> commands, multi-tab startups, scattered logs, and invisible RAM/CPU hogs.
       </p>
+
+      <!-- Quick Jump Anchor Pills -->
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs">
+        {problems.map((p) => (
+          <a
+            href={`#${p.id}`}
+            class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-surface px-3 py-1.5 font-medium text-ink-secondary shadow-2xs transition-colors hover:border-live/40 hover:text-ink"
+          >
+            <span class="font-mono text-[10px] font-bold text-live">{p.number}</span>
+            <span>{p.eyebrow.split('·')[0].trim().toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}</span>
+          </a>
+        ))}
+      </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      {sellingPoints.map((point) => (
-        <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-surface p-6 sm:p-7 shadow-xs transition-all hover:border-slate-300 hover:shadow-md">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-4">
-              <div class="flex items-center gap-2.5">
-                <span class="font-mono text-xs font-semibold text-live tabular">{point.number}</span>
-                <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-focus">
-                  {point.eyebrow}
+    <!-- Alternating Problem -> Solution + Real Screenshot Rows -->
+    <div class="space-y-16 sm:space-y-24">
+      {problems.map((problem, index) => {
+        const imageFirst = index % 2 === 1;
+        return (
+          <article
+            id={problem.id}
+            class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center"
+          >
+            <!-- Narrative Column -->
+            <div class:list={['lg:col-span-5 space-y-5', imageFirst ? 'lg:order-2' : 'lg:order-1']}>
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-live/12 font-mono text-xs font-bold text-live tabular">
+                    {problem.number}
+                  </span>
+                  <span class="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-focus">
+                    {problem.eyebrow}
+                  </span>
+                </div>
+                <span class="shrink-0 whitespace-nowrap rounded-full bg-surface-subtle border border-slate-200 px-2.5 py-0.5 font-mono text-[10px] text-muted">
+                  {problem.badge}
                 </span>
               </div>
-              <span class="rounded-md bg-surface-subtle border border-slate-200 px-2 py-0.5 font-mono text-[10px] text-muted">
-                {point.badge}
-              </span>
+
+              <h3 class="text-2xl sm:text-[28px] font-extrabold tracking-[-0.025em] text-ink leading-tight">
+                {problem.title}
+              </h3>
+
+              <!-- Before: The Friction -->
+              <div class="rounded-xl border border-red-200/80 bg-red-50/50 p-4">
+                <div class="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-red-700">
+                  <span class="h-1.5 w-1.5 rounded-full bg-red-500"></span>
+                  {problem.beforeTitle}
+                </div>
+                <pre class="mt-2 whitespace-pre-wrap break-words rounded-lg bg-slate-900 px-3 py-2 font-mono text-[11px] leading-relaxed text-red-200">{problem.beforeCode}</pre>
+                <p class="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-ink-secondary">
+                  {problem.beforeDesc}
+                </p>
+              </div>
+
+              <!-- After: With Devsport -->
+              <div class="rounded-xl border border-live/25 bg-live/[0.05] p-4">
+                <div class="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.08em] text-live-bright">
+                  <span class="h-1.5 w-1.5 rounded-full bg-live"></span>
+                  {problem.afterTitle}
+                </div>
+                <p class="mt-2 text-sm leading-relaxed text-ink">
+                  {problem.afterDesc}
+                </p>
+                <ul class="mt-3 space-y-1.5">
+                  {problem.bullets.map((item) => (
+                    <li class="flex items-start gap-2 text-xs sm:text-[13px] text-ink-secondary">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-live"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {problem.guideHref && problem.guideLabel && (
+                <a
+                  href={problem.guideHref}
+                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-focus hover:text-ink transition-colors"
+                >
+                  {problem.guideLabel}
+                  <span aria-hidden="true">→</span>
+                </a>
+              )}
             </div>
 
-            <h3 class="text-lg sm:text-xl font-bold tracking-[-0.02em] text-ink leading-snug">
-              {point.title}
-            </h3>
+            <!-- Real Screenshot Column -->
+            <div
+              class:list={['lg:col-span-7', imageFirst ? 'lg:order-1' : 'lg:order-2']}
+              data-problem-gallery={problem.id}
+            >
+              <div class="overflow-hidden rounded-2xl border border-slate-200 bg-surface p-2 sm:p-3 shadow-[0_18px_48px_rgba(15,23,42,0.1)]">
+                <!-- Multi-shot toggle header when a problem has 2 screenshots -->
+                {problem.shots.length > 1 && (
+                  <div class="mb-2.5 flex items-center justify-between gap-2 px-1">
+                    <div class="flex items-center gap-1.5" role="tablist" aria-label={`${problem.title} screenshots`}>
+                      {problem.shots.map((shot, sIdx) => (
+                        <button
+                          type="button"
+                          role="tab"
+                          aria-selected={sIdx === 0 ? 'true' : 'false'}
+                          data-gallery-btn={shot.id}
+                          data-gallery-label={shot.label}
+                          class:list={[
+                            'rounded-lg border px-2.5 py-1 font-mono text-[11px] transition-colors cursor-pointer',
+                            sIdx === 0
+                              ? 'border-live/35 bg-live/10 font-semibold text-live'
+                              : 'border-slate-200 bg-slate-50 text-muted hover:text-ink',
+                          ]}
+                        >
+                          {shot.label}
+                        </button>
+                      ))}
+                    </div>
+                    <span class="hidden sm:inline font-mono text-[10px] text-muted">Click image to zoom</span>
+                  </div>
+                )}
 
-            <p class="mt-3 text-sm leading-relaxed text-muted">
-              {point.pain}
-            </p>
+                <!-- Screenshot Viewport -->
+                <div class="relative overflow-hidden rounded-xl border border-slate-800/80 bg-[#0F141C]">
+                  {problem.shots.map((shot, sIdx) => (
+                    <button
+                      type="button"
+                      data-gallery-panel={shot.id}
+                      data-zoom-src={shot.src}
+                      data-zoom-alt={shot.alt}
+                      aria-label={`Zoom screenshot: ${shot.label}`}
+                      class:list={[
+                        'group relative block w-full text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus',
+                        sIdx === 0 ? 'block' : 'hidden',
+                        shot.isPopover
+                          ? 'flex items-center justify-center bg-[#0F141C] p-3 sm:p-5'
+                          : 'bg-[#1C1E22]',
+                      ]}
+                    >
+                      <img
+                        src={shot.src}
+                        alt={shot.alt}
+                        loading="lazy"
+                        decoding="async"
+                        class:list={[
+                          'block transition-transform duration-300 group-hover:scale-[1.01]',
+                          shot.isPopover
+                            ? 'mx-auto max-h-[520px] w-auto max-w-full rounded-lg object-contain shadow-xl ring-1 ring-white/10'
+                            : 'w-full aspect-[16/10] object-cover object-top',
+                        ]}
+                      />
+                      <span class="pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-slate-950/75 px-2.5 py-1 font-mono text-[10px] text-white/90 opacity-0 backdrop-blur-sm transition-opacity group-hover:opacity-100">
+                        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                          <circle cx="11" cy="11" r="8"></circle>
+                          <path d="m21 21-4.3-4.3"></path>
+                          <path d="M11 8v6M8 11h6"></path>
+                        </svg>
+                        Zoom
+                      </span>
+                    </button>
+                  ))}
+                </div>
 
-            <div class="mt-4 rounded-xl border border-live/20 bg-live/[0.06] px-4 py-3 text-sm leading-relaxed text-ink">
-              {point.solution}
+                <!-- Caption Bar -->
+                <div class="mt-2.5 flex items-center justify-between gap-2 px-1.5 text-[11px] text-muted">
+                  <span class="font-mono text-[10px] uppercase tracking-[0.06em] text-ink-secondary truncate">
+                    Real macOS Retina Screenshot · <span data-gallery-caption>{problem.shots[0].label}</span>
+                  </span>
+                  {problem.shots.length === 1 && (
+                    <span class="hidden sm:inline shrink-0 whitespace-nowrap font-mono text-[10px] text-muted">Click to zoom</span>
+                  )}
+                </div>
+              </div>
             </div>
-          </div>
-        </article>
-      ))}
+          </article>
+        );
+      })}
     </div>
   </div>
+
+  <!-- Lightbox Modal for Full-Size Retina Screenshot Inspection -->
+  <div
+    id="screenshot-lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Full-size screenshot preview"
+    class="fixed inset-0 z-[100] hidden items-center justify-center bg-slate-950/85 p-4 sm:p-8 backdrop-blur-sm"
+  >
+    <button
+      id="lightbox-close"
+      type="button"
+      aria-label="Close screenshot preview"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-900/90 text-white transition-colors hover:bg-slate-800 cursor-pointer"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
+    </button>
+    <img
+      id="lightbox-img"
+      src=""
+      alt=""
+      class="max-h-[90vh] max-w-[94vw] rounded-2xl border border-white/15 bg-[#0F141C] object-contain shadow-2xl"
+    />
+  </div>
 </section>
+
+<script>
+  // Per-problem gallery tab switcher
+  document.querySelectorAll<HTMLElement>('[data-problem-gallery]').forEach((gallery) => {
+    const btns = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-btn]'));
+    const panels = Array.from(gallery.querySelectorAll<HTMLElement>('[data-gallery-panel]'));
+    const captionEl = gallery.querySelector<HTMLElement>('[data-gallery-caption]');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.galleryBtn;
+        btns.forEach((b) => {
+          const active = b.dataset.galleryBtn === target;
+          b.setAttribute('aria-selected', active ? 'true' : 'false');
+          b.classList.toggle('border-live/35', active);
+          b.classList.toggle('bg-live/10', active);
+          b.classList.toggle('font-semibold', active);
+          b.classList.toggle('text-live', active);
+          b.classList.toggle('border-slate-200', !active);
+          b.classList.toggle('bg-slate-50', !active);
+          b.classList.toggle('text-muted', !active);
+        });
+        panels.forEach((p) => {
+          const active = p.dataset.galleryPanel === target;
+          p.classList.toggle('block', active);
+          p.classList.toggle('hidden', !active);
+        });
+        if (captionEl && btn.dataset.galleryLabel) {
+          captionEl.textContent = btn.dataset.galleryLabel;
+        }
+      });
+    });
+  });
+
+  // Lightbox zoom
+  const lightbox = document.getElementById('screenshot-lightbox');
+  const lightboxImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-zoom-src]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = trigger.dataset.zoomSrc || '';
+      lightboxImg.alt = trigger.dataset.zoomAlt || '';
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    });
+  });
+
+  lightboxClose?.addEventListener('click', closeLightbox);
+  lightbox?.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox && !lightbox.classList.contains('hidden')) {
+      closeLightbox();
+    }
+  });
+</script>
